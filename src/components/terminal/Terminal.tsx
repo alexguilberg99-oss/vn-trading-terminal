@@ -45,7 +45,7 @@ export default function Terminal() {
 
   return (
     <>
-      <TopBar active={mode === "stocks" ? "stocks" : "dashboard"} />
+      <TopBar active={mode === "stocks" ? "stocks" : "dashboard"} onDashboardClick={() => { setMode("overview"); setOnTicker(false); }} />
       <div className="market-toolbar">
         <form onSubmit={submit} className="command" role="search">
           <span aria-hidden="true">⌕</span>
@@ -87,5 +87,3 @@ export default function Terminal() {
     </>
   );
 }
-
-
