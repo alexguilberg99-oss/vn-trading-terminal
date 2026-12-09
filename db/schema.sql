@@ -61,3 +61,10 @@ CREATE UNIQUE INDEX IF NOT EXISTS crawl_log_counter ON crawl_log (day) WHERE kin
 CREATE TABLE IF NOT EXISTS watchlist (symbol text PRIMARY KEY, added_at timestamptz NOT NULL DEFAULT now());
 
 CREATE TABLE IF NOT EXISTS crawl_lock (name text PRIMARY KEY, locked_until timestamptz NOT NULL);
+
+CREATE TABLE IF NOT EXISTS expert_insight (
+  id bigserial PRIMARY KEY,
+  title text NOT NULL,
+  body text NOT NULL,
+  published_at timestamptz NOT NULL DEFAULT now()
+);

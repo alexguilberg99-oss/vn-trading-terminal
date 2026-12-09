@@ -1,7 +1,7 @@
 # vn-trading-terminal
 
-Daily Vietnam market terminal (index board and heatmap, index movers, foreign flow, a fixed-range (1W–1Y) area chart of the selected index; the ticker health panel is currently hidden from the UI)
-plus a stock broker landing and `/about` page. Next.js on Netlify, Postgres on Neon, data from the FHSC Open API.
+Daily Vietnam market terminal (index overview, ticker chart, index movers, foreign flow and stock health)
+plus a broker profile and product pages. Next.js on Netlify, Postgres on Neon, data from the FHSC Open API.
 The specification is in [AGENT.md](AGENT.md).
 
 ## Add your API key
@@ -10,6 +10,7 @@ Netlify → project `vn-trading-terminal-tq` → **Project configuration → Env
 key `FINHAY_API_KEY`, value your FHSC key, mark it as secret. Then **redeploy** (values are fixed per deploy).
 
 Never commit the key, and never prefix it with `NEXT_PUBLIC_`. `DATABASE_URL` and `CRON_SECRET` also live there.
+Set `ADMIN_PASSWORD` as a server-only environment variable to enable the protected expert-insights editor at `/admin/insights`.
 
 ## How data arrives
 
@@ -41,7 +42,7 @@ full universe.
     npm run job:backfill
     npm test && npm run typecheck
 
-Database schema: `db/schema.sql`.
+Database schema: `db/schema.sql` (includes the `expert_insight` table used for published updates).
 
 ## Check after the first crawl
 

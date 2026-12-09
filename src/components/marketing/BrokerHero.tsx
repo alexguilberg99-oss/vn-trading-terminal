@@ -1,14 +1,13 @@
 import Link from "next/link";
 
-/** Placeholder copy: replace with the broker's real details. */
 export default function BrokerHero() {
   return (
     <section className="hero">
       <div>
-        <h1>[Họ tên] · Môi giới chứng khoán tại [Tên công ty chứng khoán]</h1>
-        <p>[Một câu giới thiệu về đối tượng bạn tư vấn và cách bạn làm việc.]</p>
+        <h1>Tìm hiểu thêm về chúng tôi</h1>
+        <p>Hoàng Trọng Nghĩa <span className="up">●</span> Chuyên gia tư vấn chứng khoán</p>
       </div>
-      <Link href="/about" className="cta">Giới thiệu &amp; khóa học</Link>
+      <Link href="/about" className="cta">Tìm hiểu thêm</Link>
     </section>
   );
 }

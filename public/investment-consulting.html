@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- Design polish guidance adapted from Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0: https://heydamir.design/unslop -->
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Tư vấn đầu tư 1-1 – HOÀNG TRỌNG NGHĨA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#212327;--muted:#69717a;--line:#e4e8eb;--brand:#2f7789;--blue:#1e73be;--pale:#f4f7f8;--radius:8px}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 Roboto,Arial,sans-serif}
+    a{color:var(--blue);text-decoration:none}button,input{font:inherit}
+    .skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px}.skip:focus{left:8px;z-index:5}
+    .topline{height:4px;background:var(--brand)}.hero{background:#f5f7f8;border-bottom:1px solid #edf0f1}
+    .wrap{width:min(1120px,calc(100% - 48px));margin:0 auto}.hero .wrap{padding:48px 0 40px}
+    .crumb{margin:0 0 14px;color:#7b8289;font-size:14px}.crumb a{color:#68737a}
+    h1{margin:0;font-size:clamp(32px,4vw,48px);line-height:1.16;letter-spacing:-.03em;font-weight:600}
+    .hero-copy{max-width:720px;margin:16px 0 0;color:#5f6870;font-size:17px}
+    main{padding:40px 0 88px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:40px;align-items:start}
+    .cover-art{display:flex;flex-direction:column;justify-content:space-between;min-height:288px;padding:28px 32px;border:1px solid #dce2e4;border-radius:var(--radius);background:#2f7789;color:#fff}
+    .cover-art.library{background:#2f7789}
+    .cover-art.course{background:#2f7789}
+    .cover-art.consulting{background:#527c72}
+    .cover-kicker{font-size:13px;letter-spacing:0;font-weight:500;color:#edf4f4}
+    .cover-title{max-width:570px;font-size:clamp(28px,4vw,43px);line-height:1.12;font-weight:600;letter-spacing:-.02em}
+    .cover-caption{font-size:14px;color:#edf4f4}
+    .content-section{padding-top:32px}h2{font-size:23px;line-height:1.3;margin:0 0 14px;font-weight:600}
+    .description{color:#59616a;margin:0 0 20px}
+    .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 32px}
+    .fact{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:#fff}
+    .fact-label{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
+    .fact-value{font-size:17px;font-weight:600}
+    .placeholder-note{display:inline-block;margin-left:8px;padding:0;border-radius:0;background:none;color:#68727a;font-size:12px;vertical-align:baseline;font-weight:500}
+    .outline{padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+    .outline ul{margin:0;padding:0;list-style:none}.outline li{padding:12px 0;border-top:1px solid #edf0f1;color:#515a62}
+    .outline li:first-child{border-top:0;padding-top:0}.outline li:last-child{padding-bottom:0}
+    .session-number{display:inline-grid;place-items:center;width:27px;height:27px;margin-right:9px;border-radius:50%;background:#eaf2f3;color:var(--brand);font-size:13px;font-weight:600}
+    .purchase{position:sticky;top:20px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 8px 28px #18232b0c;overflow:hidden}
+    .purchase-head{padding:22px 24px 18px}.eyebrow{font-size:13px;color:var(--muted)}
+    .price{margin:3px 0 8px;font-size:32px;font-weight:600;letter-spacing:-.03em}.price small{font-size:14px;color:var(--muted);font-weight:400;letter-spacing:0}
+    .purchase-head p{margin:0;color:var(--muted);font-size:14px}.pay-area{padding:20px 24px 24px;border-top:1px solid var(--line);background:#fbfcfc}
+    .pay-area h2{font-size:18px;margin-bottom:5px}.pay-help{margin:0 0 15px;color:var(--muted);font-size:13px}
+    label{display:block;margin-bottom:7px;font-size:13px;font-weight:500}
+    .email{width:100%;padding:11px 12px;border:1px solid #cfd5d9;border-radius:6px;background:#fff;color:var(--ink);outline:none}
+    .email:focus{border-color:var(--brand);box-shadow:0 0 0 3px #2f778920}
+    .qr-placeholder{display:grid;place-items:center;width:148px;height:148px;margin:17px auto 10px;border:1px dashed #a9b5ba;border-radius:8px;background:#f5f7f8;color:#6d777e;text-align:center;font-size:12px}
+    .qr-placeholder svg{width:70px;height:70px;margin-bottom:4px;opacity:.65}.qr-caption{text-align:center;color:var(--muted);font-size:12px}
+    .pay-button{display:block;width:100%;margin-top:17px;padding:12px 16px;border:0;border-radius:6px;background:var(--brand);color:#fff;font-weight:600;cursor:pointer}
+    .pay-button:hover{background:#245e6c}.fineprint{margin:12px 0 0;color:#818991;font-size:11px;text-align:center}
+    .chat-launch{position:fixed;right:24px;bottom:22px;z-index:10;display:flex;align-items:center;gap:10px;padding:12px 16px;border:0;border-radius:999px;background:var(--brand);color:#fff;box-shadow:0 8px 24px #14232c30;cursor:pointer}
+    .chat-launch:hover{background:#245e6c}.chat-icon{width:21px;height:21px;flex:none}
+    .chat-panel{position:fixed;right:24px;bottom:84px;z-index:10;width:min(340px,calc(100vw - 32px));overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 16px 48px #15202b26;display:none}
+    .chat-panel.open{display:block}.chat-head{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;background:var(--brand);color:#fff;font-weight:600}
+    .chat-close{border:0;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}.chat-body{padding:18px}
+    .bubble{padding:13px 14px;border-radius:4px 12px 12px 12px;background:#f1f5f6;color:#424b51;font-size:14px}
+    .chat-placeholder{margin:14px 0 0;color:#858d94;font-size:12px}
+    .chat-input{width:100%;margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fafbfb}
+    footer{border-top:1px solid #f0f1f2;padding:24px 0;color:#8b9298;font-size:13px}
+    @media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr) 310px;gap:24px}}
+    @media(max-width:700px){.wrap{width:calc(100% - 32px)}.hero .wrap{padding:34px 0 30px}main{padding:28px 0 70px}.layout{grid-template-columns:1fr}.purchase{position:static;grid-row:1}.content-section{padding-top:12px}}
+    @media(max-width:420px){.facts{grid-template-columns:1fr}.chat-launch{right:14px;bottom:14px}.chat-panel{right:14px;bottom:76px}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Chuyển đến nội dung</a><div class="topline"></div>
+  <header class="hero"><div class="wrap">
+    <p class="crumb"><a href="/products">Sản phẩm &amp; dịch vụ</a> &nbsp;/&nbsp; Tư vấn đầu tư 1-1</p>
+    <h1>Tư vấn đầu tư 1-1</h1><p class="hero-copy">Buổi tư vấn cá nhân hóa để cùng giải quyết vấn đề đầu tư cụ thể và xây dựng phương án bạn có thể áp dụng.</p>
+  </div></header>
+  <main id="main" class="wrap"><div class="layout">
+    <div>
+      <div class="cover-art consulting"><span class="cover-kicker">Hoàng Trọng Nghĩa · Đầu tư chứng khoán</span><strong class="cover-title">Tư vấn đầu tư 1-1</strong><span class="cover-caption">Tư vấn cá nhân · Đồng hành áp dụng</span></div>
+      <section class="content-section">
+        <h2>Buổi tư vấn 1-1</h2><p class="description">Dành cho bạn đang gặp vấn đề cụ thể như danh mục bị lỗ hoặc cần đầu tư nhưng chưa biết thiết kế danh mục thế nào. Bạn cũng có thể nghe chia sẻ về phương pháp đầu tư đang được áp dụng để hiểu cách tiếp cận thị trường.</p>
+        <div class="facts"><div class="fact"><span class="fact-label">Phí tư vấn</span><span class="fact-value">3.000.000₫ / tháng</span></div><div class="fact"><span class="fact-label">Thời lượng buổi tư vấn</span><span class="fact-value">1–2 tiếng</span></div><div class="fact"><span class="fact-label">Hỗ trợ sau buổi tư vấn</span><span class="fact-value">Trả lời tin nhắn trong 3 tháng</span></div><div class="fact"><span class="fact-label">Lịch hẹn / số buổi mỗi tháng</span><span class="fact-value"><span class="placeholder-note">Cần bổ sung</span></span></div></div>
+      </section>
+      <section class="content-section">
+        <h2>Nội dung trao đổi</h2><div class="outline"><ul><li><span class="session-number">01</span>Làm rõ vấn đề và mục tiêu đầu tư cụ thể</li><li><span class="session-number">02</span>Trao đổi về danh mục đang bị lỗ hoặc nhu cầu thiết kế danh mục</li><li><span class="session-number">03</span>Chia sẻ phương pháp đầu tư đang được áp dụng</li><li><span class="session-number">04</span>Hỗ trợ trả lời tin nhắn trong 3 tháng để áp dụng nội dung tư vấn</li></ul></div>
+      </section>
+    </div>
+    <aside class="purchase" aria-label="Đăng ký và thanh toán">
+      <div class="purchase-head"><span class="eyebrow">Phí tư vấn</span><div class="price">3.000.000₫ <small>/ tháng</small></div><p>Buổi tư vấn kéo dài 1–2 tiếng · Lịch đặt: cần bổ sung</p></div>
+      <form class="pay-area" id="paymentForm">
+        <h2>Đặt lịch tư vấn</h2><p class="pay-help">Nhập email để nhận hướng dẫn đăng ký và xác nhận sau khi thanh toán.</p>
+        <label for="email">Email của bạn</label><input class="email" id="email" name="email" type="email" placeholder="ban@example.com" required>
+        <div class="qr-placeholder" aria-label="Khu vực mã QR thanh toán placeholder"><div>
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M5 5h20v20H5zM9 9v12h12V9zM39 5h20v20H39zM43 9v12h12V9zM5 39h20v20H5zM9 43v12h12V43z" fill="currentColor"/><path d="M32 5h4v8h-4zM29 17h7v4h-7zM31 28h7v6h-7zM42 31h5v5h-5zM53 29h6v4h-6zM29 40h5v5h-5zM37 40h4v9h-4zM46 43h5v4h-5zM28 52h8v7h-8zM43 53h5v6h-5zM54 51h5v8h-5z" fill="currentColor"/></svg><br>QR thanh toán<br>thay bằng mã thật
+        </div></div><div class="qr-caption">Quét mã QR bằng ứng dụng ngân hàng</div>
+        <button class="pay-button" type="submit">Tiếp tục đăng ký</button><p class="fineprint">QR thanh toán và quy trình xác nhận là placeholder. Vui lòng cập nhật trước khi sử dụng.</p>
+      </form>
+    </aside>
+  </div></main>
+  <footer><div class="wrap">HOÀNG TRỌNG NGHĨA · Sản phẩm &amp; dịch vụ đầu tư</div></footer>
+  <section class="chat-panel" id="chatPanel" aria-label="Chat hỗ trợ" aria-hidden="true">
+    <div class="chat-head"><span>Hỗ trợ sản phẩm</span><button class="chat-close" id="chatClose" aria-label="Đóng chat">&times;</button></div>
+    <div class="chat-body"><div class="bubble">Bạn có câu hỏi về nội dung hoặc cách đăng ký Tư vấn đầu tư 1-1 không? Mời bạn nhắn tin cho chúng tôi.</div><p class="chat-placeholder">Khu vực này có thể kết nối với Messenger, Zalo hoặc hệ thống chat trực tuyến.</p><input class="chat-input" type="text" placeholder="Nhập câu hỏi của bạn…" aria-label="Nhập câu hỏi"></div>
+  </section>
+  <button class="chat-launch" id="chatLaunch" type="button" aria-expanded="false" aria-controls="chatPanel">
+    <svg class="chat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.6-3.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg> Bạn cần hỗ trợ?
+  </button>
+  <script>
+    const launch=document.getElementById('chatLaunch'),panel=document.getElementById('chatPanel');
+    function setChat(open){panel.classList.toggle('open',open);panel.setAttribute('aria-hidden',String(!open));launch.setAttribute('aria-expanded',String(open))}
+    launch.addEventListener('click',()=>setChat(!panel.classList.contains('open')));
+    document.getElementById('chatClose').addEventListener('click',()=>setChat(false));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')setChat(false)});
+    document.getElementById('paymentForm').addEventListener('submit',e=>{e.preventDefault();if(e.currentTarget.reportValidity())alert('Đây là giao diện mẫu, chưa kết nối thanh toán. Hãy cập nhật QR và quy trình xác nhận trước khi sử dụng.')});
+  </script>
+</body>
+</html>
+
+
+
+
+
+

@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#chart{height:100%;width:100%;margin:0;overflow:hidden}</style></head>
+<body><div id="chart"></div><script>
+const symbol = new URLSearchParams(location.search).get('symbol') || 'HOSE:FPT';
+const config = { autosize:true, symbol, interval:'D', timezone:'Asia/Ho_Chi_Minh', theme:'light', style:'1', locale:'vi_VN', allow_symbol_change:false, calendar:false, hide_side_toolbar:true, hide_top_toolbar:false, hide_legend:false, hide_volume:false, save_image:false, support_host:'https://www.tradingview.com' };
+const script=document.createElement('script'); script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js'; script.async=true; script.text=JSON.stringify(config); document.getElementById('chart').appendChild(script);
+</script></body></html>
