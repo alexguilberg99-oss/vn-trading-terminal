@@ -33,7 +33,7 @@ h3{font-size:20px}
 
 /* top bar */
 .bar{height:72px;background:var(--deep);border-bottom:1px solid var(--hair-d);display:flex;align-items:center;gap:8px;padding:0 16px}
-.tab{font:500 15px 'Be Vietnam Pro',sans-serif;height:40px;padding:0 20px;border-radius:var(--r-ctl);border:1px solid var(--hair-d);background:transparent;color:var(--d1);cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
+.tab{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:500 15px/1 'Be Vietnam Pro',sans-serif;height:40px;padding:0 20px;border-radius:var(--r-ctl);border:1px solid var(--hair-d);background:transparent;color:var(--d1);cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
 .tab:hover{background:rgba(245,246,243,.08)}
 .tab[aria-pressed="true"],.tab[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
 .terminal{min-height:70vh;background:var(--ink);color:var(--d2);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
@@ -99,6 +99,11 @@ header .wrap{padding-top:24px;padding-bottom:88px;gap:64px}
 .swipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
 
 .product:nth-child(3){border-color:var(--ink)}
+a.product{color:inherit;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),box-shadow .15s var(--ease),border-color .15s var(--ease),background-color .15s var(--ease)}
+a.product:hover{transform:translateY(-3px);border-color:var(--ink);background:#fbfbf9;box-shadow:0 10px 24px rgba(15,27,45,.12)}
+a.product:active{transform:translateY(-1px)}
+a.product h3{color:var(--t1)}
+a.product p{color:var(--t2)}
 .product .num{font-family:'Be Vietnam Pro',sans-serif;font-size:14px;font-weight:500}
 .price{margin-top:auto;font-weight:500}
 
