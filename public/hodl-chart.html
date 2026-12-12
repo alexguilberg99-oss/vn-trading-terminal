@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    html, body { margin: 0; background: #fff; }
+    .hodl-widget { width: 100%; min-height: 520px; }
+  </style>
+</head>
+<body>
+  <div id="mount"></div>
+  <script>
+    const symbol = (new URLSearchParams(location.search).get('symbol') || 'FPT').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10) || 'FPT';
+    const mount = document.getElementById('mount');
+    mount.innerHTML = `
+      <div class="hodl-widget" data-kind="chart" data-symbol="${symbol}" data-studies="ema20,volume" data-theme="light">
+        <a class="hodl-widget-source" href="https://hodl.vn/chart/${symbol}" target="_blank" rel="noopener noreferrer">Biểu đồ ${symbol}</a> · dữ liệu từ <a href="https://hodl.vn/" target="_blank" rel="noopener noreferrer">HODL.VN</a>
+      </div>`;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://hodl.vn/widget.js';
+    document.body.appendChild(s);
+  </script>
+</body>
+</html>

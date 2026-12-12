@@ -253,3 +253,19 @@ tbody tr:hover { background: var(--soft); }
 .overview-panels > div { min-width: 0; }
 .overview-panels > div > .panel { height: 100%; }
 @media (max-width: 1000px) { .overview-panels { grid-template-columns: 1fr; } }
+
+/* Insights dialog (matches updated UI) */
+.insights-tab { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; border: 0; background: transparent; padding: 0; color: var(--text); text-align: left; font-weight: 700; cursor: pointer; }
+.insights-tab:hover { color: var(--accent); }
+.insights-tab span { color: var(--muted); font-size: 16px; }
+.insight-teaser { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 14px; color: var(--muted); }
+.insight-teaser p { font-size: 11px; }
+.insight-teaser b { color: var(--text); font-size: 12px; }
+.overview-insights-dialog { position: fixed; top: 20px; left: 50%; width: 66.6667vw; min-width: 280px; height: calc(100vh - 40px); max-width: none; max-height: none; margin: 0; transform: translateX(-50%); overflow: hidden; border: 1px solid var(--line); border-radius: 10px; padding: 0; background: var(--bg); color: var(--text); box-shadow: 0 24px 80px #08111f55; }
+.overview-insights-dialog::backdrop { background: rgba(8,17,31,.62); backdrop-filter: blur(2px); }
+.overview-dialog-head { display: flex; min-height: 58px; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 17px 9px 22px; border-bottom: 1px solid var(--line); background: #fff; }
+.overview-dialog-head h2 { font-size: 16px; }
+.overview-dialog-close { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 6px; font-size: 23px; }
+.overview-dialog-content { height: calc(100% - 58px); overflow: auto; padding: 12px 22px 25px; }
+.overview-dialog-content .insight-list article { padding: 18px 0; }
+@media (max-width: 480px) { .overview-insights-dialog { top: 20px; left: 14px; width: calc(100vw - 28px); min-width: 0; height: calc(100vh - 40px); transform: none; } .overview-dialog-content { padding-inline: 16px; } }
