@@ -163,6 +163,28 @@ async function fundamentals(api: Endpoints, symbol: string) {
     await logWarning(`${symbol}: OCF/net income unavailable. Income statement fields: ${Object.keys(income[0]).slice(0, 25).join(", ")}`);
   }
   await upsert("fundamental_snapshot", ["symbol", "fetched_at"], [{ symbol, fetched_at: new Date().toISOString(), metrics: JSON.stringify(metrics) }]);
+
+  // Quarterly profit history for the terminal (last 4 years shown in UI).
+  const NET = ["loinhuansauthue", "loinhuansauthuethunhapdoanhnghiep", "loinhuansauthuetndn"];
+  const REV = ["doanhthuthuan", "doanhthuthuanvebanhangvacungcapdichvu", "doanhthuthuanvehoatdongkinhdoanh"];
+  const EPS = ["lnwpershare", "eps"];
+  const pickNum = (row: Record<string, unknown> | undefined, keys: string[]) => {
+    for (const k of keys) { const v = row?.[k]; if (typeof v === "number" && Number.isFinite(v)) return v as number; }
+    return null;
+  };
+  const periods = (income ?? [])
+    .filter((r) => typeof r.year === "number" && typeof r.quarter === "number")
+    .map((r) => ({
+      symbol,
+      period_type: "quarterly",
+      year: r.year as number,
+      quarter: r.quarter as number,
+      revenue: pickNum(r, REV),
+      net_profit: pickNum(r, NET),
+      eps: pickNum(r, EPS),
+      fetched_at: new Date().toISOString(),
+    }));
+  if (periods.length) await upsert("financial_period", ["symbol", "period_type", "year", "quarter"], periods);
 }
 
 /** Phase 0: one-off checks of the assumptions the app relies on. Findings go to crawl_log. */

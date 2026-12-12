@@ -20,10 +20,28 @@ export interface BoardData {
 }
 
 export interface FlowSums { buy: number; sell: number; net: number }
+export interface RsPoint {
+  sessions: number;
+  value: number | null;
+  signal: "Outperforming" | "Neutral" | "Underperforming" | null;
+  stockReturn: number | null;
+  vniReturn: number | null;
+  partial: boolean;
+}
+
 export interface FlowData {
   stockAsOf: string | null;
   indexAsOf: string | null;
   request: "queued" | "unknown" | null;
   windows: { sessions: number; partial: boolean; index: FlowSums | null; stock: FlowSums | null; shareOfVniNet: number | null; returnVsVni: number | null }[];
+  rs?: RsPoint[] | null;
   daily: { date: string; net: number }[];
+}
+
+export interface ProfitPeriod {
+  year: number;
+  quarter: number;
+  revenue: number | null;
+  netProfit: number | null;
+  eps: number | null;
 }

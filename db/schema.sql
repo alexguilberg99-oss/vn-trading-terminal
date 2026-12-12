@@ -68,3 +68,14 @@ CREATE TABLE IF NOT EXISTS expert_insight (
   body text NOT NULL,
   published_at timestamptz NOT NULL DEFAULT now()
 );
+
+CREATE TABLE IF NOT EXISTS financial_period (
+  symbol text NOT NULL,
+  period_type text NOT NULL,  -- 'quarterly' | 'annual'
+  year int NOT NULL,
+  quarter int NOT NULL DEFAULT 0,  -- 0 for annual
+  revenue double precision,
+  net_profit double precision,
+  eps double precision,
+  fetched_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (symbol, period_type, year, quarter));

@@ -10,6 +10,7 @@ import IndexMovers from "./IndexMovers";
 import SessionStats from "./SessionStats";
 import TradingViewWidget from "./TradingViewWidget";
 import InsightsPanel from "./InsightsPanel";
+import { ProfitHistoryPanel, RsPanel } from "./StockFundamentals";
 import { useApi } from "./shared";
 import { INDEX_NAMES, type BoardData, type FlowData, type IndexCode } from "./types";
 
@@ -66,11 +67,17 @@ export default function Terminal() {
         </div>
         {mode === "stocks" && selected ? (
           <div className="row half stock-workspace">
-            <section className="panel stock-chart"><header><h2>{selected} · Biểu đồ nến</h2><span className="badge">TradingView</span></header><TradingViewWidget symbol={selected} /></section>
-            <div className="stock-details"><ForeignFlowPanel index={index} symbol={selected} data={flow.data} error={flow.error} /></div>
+            <section className="panel stock-chart"><header><h2>{selected} · Biểu đồ giá</h2><span className="badge">TradingView</span></header><TradingViewWidget symbol={selected} /></section>
+            <div className="stock-details">
+              <ForeignFlowPanel index={index} symbol={selected} data={flow.data} error={flow.error} />
+              <div className="quarterly-panels">
+                <RsPanel symbol={selected} rs={flow.data?.rs} />
+                <ProfitHistoryPanel symbol={selected} />
+              </div>
+            </div>
           </div>
         ) : mode === "stocks" ? (
-          <section className="panel stock-empty"><h2>Cổ phiếu</h2><p>Nhập mã chứng khoán ở thanh tìm kiếm để xem biểu đồ nến và thông tin giao dịch.</p></section>
+          <section className="panel stock-empty"><h2>Cổ phiếu</h2><p>Nhập mã chứng khoán ở thanh tìm kiếm để xem biểu đồ giá và thông tin giao dịch.</p></section>
         ) : (
           <div className="row half">
             <ChartPanel index={index} board={board.data} error={board.error} />
@@ -81,8 +88,14 @@ export default function Terminal() {
           <SessionStats index={index} data={board.data} error={board.error} flow={flow.data} />
           <IndexMovers index={index} onSelect={open} />
         </div>
-        {mode !== "stocks" && <ForeignFlowPanel index={index} symbol={null} data={flow.data} error={flow.error} />}
-        <InsightsPanel />
+        {mode !== "stocks" ? (
+          <div className="row half overview-panels">
+            <div><ForeignFlowPanel index={index} symbol={null} data={flow.data} error={flow.error} /></div>
+            <div id="insights-panel"><InsightsPanel /></div>
+          </div>
+        ) : (
+          <div id="insights-panel"><InsightsPanel /></div>
+        )}
       </main>
     </>
   );

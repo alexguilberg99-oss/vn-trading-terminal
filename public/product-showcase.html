@@ -1,95 +1,89 @@
 <!doctype html>
-<!-- Design polish guidance adapted from Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0: https://heydamir.design/unslop -->
-<html lang="vi">
+<!-- Service · Investment education and consulting · Main action: explore the products. -->
+<html lang="vi" data-type="service" data-radius="soft" data-buttons="solid" data-motion="quiet">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>Sản phẩm đầu tư – HOÀNG TRỌNG NGHĨA</title>
+  <meta name="theme-color" content="#142b3a">
+  <meta name="description" content="Khám phá Terminal thị trường, thư viện chứng khoán, khóa học và tư vấn đầu tư cùng Hoàng Trọng Nghĩa.">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
+  <meta property="og:title" content="Sản phẩm đầu tư · Hoàng Trọng Nghĩa">
+  <meta property="og:description" content="Công cụ thị trường, kiến thức đầu tư và đồng hành thực hành trong một nền tảng.">
+  <meta property="og:type" content="website">
+  <title>Sản phẩm đầu tư · Hoàng Trọng Nghĩa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
   <style>
-    :root{--ink:#212327;--muted:#69717a;--line:#e4e8eb;--brand:#2f7789;--blue:#1e73be;--pale:#f4f7f8;--radius:9px}
-    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 Roboto,Arial,sans-serif}a{color:var(--blue);text-decoration:none}
-    .topline{height:4px;background:var(--brand)}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
-    .hero{background:#f5f7f8;border-bottom:1px solid #edf0f1}.hero .wrap{padding:56px 0}
-    .eyebrow{margin:0 0 12px;color:var(--brand);font-size:13px;font-weight:600;letter-spacing:0}
-    h1{margin:0;font-size:clamp(34px,5vw,54px);line-height:1.12;letter-spacing:-.035em;font-weight:600}
-    .intro{max-width:690px;margin:17px 0 0;color:#5f6870;font-size:18px}
-    main{padding:48px 0 88px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
-    h2{margin:0;font-size:26px;line-height:1.25}.section-heading p{margin:0;color:var(--muted);font-size:14px}
-    .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-    .product{display:flex;flex-direction:column;min-height:100%;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:0 3px 14px #18232b08;transition:transform .18s,box-shadow .18s}
-    .product:hover{transform:translateY(-3px);box-shadow:0 12px 26px #18232b13}
-    .product-top{padding:24px;background:#f4f7f8;color:#263238}.product--library .product-top{background:#e1ebed;color:#365860}.product--course .product-top{background:#e3e8f0;color:#445877}.product--consulting .product-top{background:#e5ebe6;color:#4a6251}.product-top .price small{color:inherit;opacity:.78}
-    .product-number{display:grid;place-items:center;width:40px;height:40px;margin-bottom:19px;border-radius:12px;background:#ffffffb8;color:inherit;font-weight:600}
-    .product h3{min-height:54px;margin:0;font-size:21px;line-height:1.3;font-weight:600}
-    .price{margin-top:15px;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.02em}
-    .price small{font-size:14px;color:var(--muted);font-weight:400;letter-spacing:0}
-    .product-content{display:flex;flex:1;flex-direction:column;padding:24px 24px 24px}
-    .product-content p{margin:0 0 13px;color:#57616a;font-size:14px}
-    .product-content ul{margin:0 0 24px;padding-left:19px;color:#57616a;font-size:14px}
-    .product-content li{padding:4px 0}
-    .product-link{display:block;margin-top:auto;padding:12px 16px;border:1px solid var(--brand);border-radius:6px;color:var(--brand);text-align:center;font-weight:600;transition:background .15s,color .15s}
-    .product-link:hover{background:var(--brand);color:#fff}
-    .note{margin:26px 0 0;padding:15px 17px;border-radius:7px;background:#f7f8f9;color:#68727a;font-size:13px}
-    footer{border-top:1px solid #f0f1f2;padding:24px 0;color:#8b9298;font-size:13px}
-    @media(max-width:850px){.product-grid{grid-template-columns:1fr 1fr}.product:last-child{grid-column:1/-1}}
-    @media(max-width:600px){.wrap{width:calc(100% - 32px)}.hero .wrap{padding:40px 0 36px}main{padding:32px 0 65px}.product-grid{grid-template-columns:1fr}.product:last-child{grid-column:auto}.section-heading{display:block}.section-heading p{margin-top:8px}}
-  .app-nav{background:#fff;border-bottom:1px solid var(--line)}
-    .app-nav .wrap{display:flex;justify-content:flex-end;gap:8px;padding:10px 0}
-    .app-nav a{color:var(--ink);font-size:14px;font-weight:600;padding:6px 12px;border-radius:6px}
-    .app-nav a:hover{background:var(--pale)}.app-nav a[aria-current="page"]{background:var(--pale);color:var(--brand)}
+    body { font-family: "Be Vietnam Pro", sans-serif; }
+    h1, h2, h3 { font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif; }
+    .skip-link { position: absolute; top: 8px; left: -9999px; z-index: 50; padding: 10px 14px; border-radius: 6px; background: white; color: var(--brand-ink); }
+    .skip-link:focus { left: 8px; }
+    .showcase-main { display: block; padding: 72px 0 86px; }
+    .showcase-footer .showcase-wrap { display: flex; justify-content: space-between; gap: 18px; }
+    @media (max-width: 600px) { .showcase-main { padding: 48px 0 56px; } .showcase-footer .showcase-wrap { flex-direction: column; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
-<body>
-  <nav class="app-nav" aria-label="Điều hướng chính"><div class="wrap"><a href="/">Terminal</a><a href="/about">Profile</a><a href="/products" aria-current="page">Sản phẩm</a></div></nav>
-
-  <div class="topline"></div>
-  <header class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Hoàng Trọng Nghĩa · Đầu tư chứng khoán</p>
-      <h1>Sản phẩm &amp; dịch vụ</h1>
-      <p class="intro">Chọn hình thức học tập và đồng hành phù hợp với mục tiêu đầu tư của bạn.</p>
-    </div>
+<body class="showcase-page">
+  <a class="skip-link" href="#main">Chuyển đến nội dung</a>
+  <header class="site-header">
+    <div class="site-brand"><img class="site-brand-mark" src="/logo/Gold-and-Navy-on-dark-symbol-128px.png" alt="" aria-hidden="true" style="width:34px;height:34px;border-radius:10px;display:block;object-fit:contain;background:transparent"><span>HOÀNG TRỌNG NGHĨA</span></div>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a href="index.html">Terminal</a><a href="profile-reference.html">Profile</a><a href="product-showcase.html" aria-current="page">Sản phẩm</a>
+    </nav>
   </header>
-  <main class="wrap">
-    <div class="section-heading">
-      <h2>Các sản phẩm</h2>
-      <p>Ba cách để xây dựng và nâng cao năng lực đầu tư</p>
+
+  <section class="showcase-hero" data-enter aria-labelledby="page-title">
+    <div class="showcase-wrap showcase-hero-grid">
+      <div>
+        <p class="showcase-eyebrow">Ba hình thức học và đồng hành</p>
+        <h1 id="page-title">Đầu tư khoa học, có phương pháp</h1>
+        <p class="showcase-lede">Dành cho những nhà đầu tư muốn học bài bản, kiến thức có lộ trình và tư vấn cá nhân cùng kết nối trong một hành trình đầu tư.</p>
+        <div class="showcase-actions"><a class="showcase-button" href="#products">Khám phá sản phẩm</a><a class="showcase-button showcase-button--quiet" href="index.html">Mở Terminal</a></div>
+      </div>
+
+      <div class="platform-frame" role="img" aria-label="Giao diện Terminal theo dõi VN-Index, VN30, biểu đồ và cổ phiếu">
+        <div class="frame-top"><i class="frame-dot"></i><i class="frame-dot"></i><i class="frame-dot"></i><span class="frame-url">terminal · thị trường Việt Nam</span></div>
+        <div class="frame-content">
+          <aside class="frame-sidebar"><div class="frame-logo">VN / TERMINAL</div><div class="frame-menu"><span>Tổng quan</span><span>Cổ phiếu</span><span>Danh mục</span><span>Nhận định</span></div></aside>
+          <div class="frame-main">
+            <div class="frame-title"><span>Toàn cảnh thị trường</span><span class="frame-date">HOSE · DỮ LIỆU MẪU</span></div>
+            <div class="frame-metrics"><div class="frame-metric"><small>VN-INDEX</small><strong>1.284,56</strong><em>+0,82%</em></div><div class="frame-metric"><small>VN30</small><strong>1.337,20</strong><em>+0,64%</em></div><div class="frame-metric"><small>GTGD</small><strong>18,5T</strong><em>620 triệu cp</em></div></div>
+            <div class="frame-chart"><div class="frame-chart-head"><span>Diễn biến VN-Index</span><span>1W&nbsp;&nbsp; 1M&nbsp;&nbsp; 3M&nbsp;&nbsp; 6M</span></div>
+              <svg viewBox="0 0 500 130" role="presentation" aria-hidden="true"><path d="M0 107 C24 96 32 110 55 88 S88 80 107 91 S137 68 159 77 S192 59 212 68 S245 42 266 58 S294 40 320 50 S352 27 375 40 S408 24 430 31 S465 15 500 20 L500 130 L0 130Z" fill="#e6f2ef"/><path d="M0 107 C24 96 32 110 55 88 S88 80 107 91 S137 68 159 77 S192 59 212 68 S245 42 266 58 S294 40 320 50 S352 27 375 40 S408 24 430 31 S465 15 500 20" fill="none" stroke="#187553" stroke-width="3" stroke-linecap="round"/></svg>
+            </div>
+            <div class="frame-bottom"><div class="frame-widget"><div class="frame-widget-label">Độ rộng thị trường</div><div class="frame-bars"><i style="height:80%"></i><i style="height:48%"></i><i style="height:68%"></i><i style="height:36%"></i><i style="height:92%"></i><i style="height:57%"></i><i style="height:72%"></i><i style="height:43%"></i><i style="height:88%"></i><i style="height:60%"></i><i style="height:75%"></i><i style="height:52%"></i></div></div><div class="frame-widget"><div class="frame-widget-label">Mã được quan tâm</div><div class="frame-tickers"><i>FPT</i><i>VCB</i><i>HPG</i><i>MWG</i></div></div></div>
+          </div>
+        </div>
+      </div>
     </div>
-    <section class="product-grid" aria-label="Danh sách sản phẩm">
-      <article class="product product--library"><div class="product-top"><div class="product-number">01</div><h3>Thư viện chứng khoán</h3><div class="price">750.000₫ <small>/ tháng</small></div></div>
-        <div class="product-content">
-          <p>Thư viện kiến thức đầu tư được sắp xếp theo lộ trình từ cơ bản đến nâng cao.</p>
-          <ul><li>Cổ phiếu, trái phiếu, CCQ, CW và phái sinh</li><li>Các phương pháp phân tích phổ biến trên thị trường</li><li>Phương pháp đầu tư đang được áp dụng</li></ul>
-          <a class="product-link" href="/products/library">Xem chi tiết</a>
-        </div>
-      </article>
-      <article class="product product--course"><div class="product-top"><div class="product-number">02</div><h3>Khóa học kỹ năng đầu tư</h3><div class="price">3.000.000₫</div></div>
-        <div class="product-content">
-          <p>Video bài giảng giúp bạn hiểu sâu các mảng kiến thức đầu tư và áp dụng lý thuyết vào tình huống thực tế.</p>
-          <ul><li>Giảng giải các mảng kiến thức trong thư viện</li><li>Tình huống thực tiễn và kinh nghiệm thực chiến</li><li>Hỗ trợ giải đáp khi nội dung chưa rõ</li></ul>
-          <a class="product-link" href="/products/investment-course">Xem chi tiết</a>
-        </div>
-      </article>
-      <article class="product product--consulting"><div class="product-top"><div class="product-number">03</div><h3>Tư vấn đầu tư 1-1</h3><div class="price">3.000.000₫ <small>/ tháng</small></div></div>
-        <div class="product-content">
-          <p>Buổi tư vấn tập trung xử lý vấn đề cụ thể và hỗ trợ bạn áp dụng phương pháp đầu tư.</p>
-          <ul><li>Thời lượng buổi tư vấn: 1–2 tiếng</li><li>Trao đổi về danh mục và thiết kế danh mục</li><li>Hỗ trợ tin nhắn trong 3 tháng sau buổi tư vấn</li></ul>
-          <a class="product-link" href="/products/investment-consulting">Xem chi tiết</a>
-        </div>
-      </article>
+  </section>
+
+  <main id="main" class="showcase-wrap showcase-main">
+    <section id="products" aria-labelledby="products-title">
+      <div class="showcase-section-head"><h2 id="products-title">Chọn cách bạn muốn tiến xa hơn</h2></div>
+      <div class="offer-grid">
+        <article class="offer-card offer-card--library">
+          <div class="offer-head"><div class="offer-no"><span>01 / CÔNG CỤ</span><span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-7"/><path d="M16 6h3v3"/></svg></span></div><h3>Thư viện chứng khoán</h3></div>
+          <div class="offer-content"><p>Lộ trình kiến thức từ cơ bản đến nâng cao, sắp xếp để bạn tra cứu và học theo chủ đề.</p>
+          <ul class="offer-list"><li>Cổ phiếu, trái phiếu, CCQ, CW và phái sinh</li><li>Các phương pháp phân tích phổ biến</li><li>Kiến thức thực hành theo chủ đề</li></ul><div class="offer-meta"><span class="offer-price">750.000₫ <small>/ tháng</small></span><a class="offer-link" href="product-library.html">Tìm hiểu thêm</a></div></div>
+        </article>
+        <article class="offer-card offer-card--course">
+          <div class="offer-head"><div class="offer-no"><span>02 / HỌC TẬP</span><span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span></div><h3>Khóa học kỹ năng đầu tư</h3></div>
+          <div class="offer-content"><p>Học online, kết hợp giải thích kiến thức đầu tư với tình huống thực tiễn và kinh nghiệm áp dụng.</p>
+          <ul class="offer-list"><li>22~24 bài học theo chủ đề</li><li>Lịch học linh hoạt, học mọi lúc mọi nơi</li><li>Hỗ trợ giải đáp nội dung</li></ul><div class="offer-meta"><span class="offer-price">3.000.000₫</span><a class="offer-link" href="investment-course.html">Tìm hiểu thêm</a></div></div>
+        </article>
+        <article class="offer-card offer-card--consulting">
+          <div class="offer-head"><div class="offer-no"><span>03 / ĐỒNG HÀNH</span><span class="offer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.2-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.8-7 10-7 10Z"/><path d="M8 12h2l1-2 2 4 1-2h2"/></svg></span></div><h3>Tư vấn đầu tư 1-1</h3></div>
+          <div class="offer-content"><p>Trao đổi tập trung vào vấn đề cụ thể và cách áp dụng phương pháp vào danh mục của bạn.</p>
+          <ul class="offer-list"><li>Buổi tư vấn dài 1–2 tiếng</li><li>Thảo luận về thiết kế danh mục</li><li>Hỗ trợ tin nhắn trong 3 tháng</li></ul><div class="offer-meta"><span class="offer-price">3.000.000₫ <small>/ buổi</small></span><a class="offer-link" href="investment-consulting.html">Tìm hiểu thêm</a></div></div>
+        </article>
+      </div>
     </section>
-    <p class="note">Thông tin chi tiết, lịch học và quy trình đăng ký có thể được cập nhật thêm. Chọn “Xem chi tiết” để xem nội dung và khu vực đăng ký/thanh toán.</p>
   </main>
-  <footer><div class="wrap">HOÀNG TRỌNG NGHĨA · Sản phẩm &amp; dịch vụ đầu tư</div></footer>
+  <footer class="showcase-footer"><div class="showcase-wrap"><span>HOÀNG TRỌNG NGHĨA · ĐẦU TƯ CHỨNG KHOÁN</span></div></footer>
 </body>
 </html>
-
-
-
-
-
-

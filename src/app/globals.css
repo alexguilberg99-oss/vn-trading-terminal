@@ -19,7 +19,8 @@ main { padding: 8px 10px 10px; display: grid; gap: 8px; grid-template-columns: m
 .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--warn); }
 
 .topbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; min-height: 52px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
-.logo { width: 30px; height: 30px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; }
+.logo { width: 30px; height: 30px; border-radius: 6px; overflow: hidden; display: grid; place-items: center; }
+.logo img { width: 30px; height: 30px; display: block; object-fit: contain; }
 .topbar nav { display: flex; gap: 4px; font-weight: 500; }
 .topbar nav a { padding: 5px 10px; border-radius: 5px; }
 .topbar nav a:hover { background: var(--soft); }
@@ -214,3 +215,41 @@ tbody tr:hover { background: var(--soft); }
   .stock-workspace { grid-template-columns:1fr; }
 }
 
+
+/* Stock detail: RS and profit history panels */
+.quarterly-panels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.quarterly-card { min-width:0; padding-bottom:10px; }
+.quarterly-card > header { min-height:36px; }
+.quarterly-card h2 { font-size:12px; }
+.quarterly-period { margin:0 0 8px; color:var(--muted); font-size:10px; }
+.quarterly-placeholder { display:grid; min-height:112px; place-items:center; margin:0 0 4px; padding:12px; border:1px dashed var(--line); border-radius:5px; color:var(--muted); font-size:11px; text-align:center; }
+.rs-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.rs-item { border:1px solid var(--soft); border-radius:6px; padding:8px; display:flex; flex-direction:column; gap:2px; min-width:0; }
+.rs-window { font-size:10px; color:var(--muted); font-weight:600; }
+.rs-item strong { font-size:18px; line-height:1.2; }
+.rs-signal { font-size:11px; font-weight:600; }
+.rs-note { font-size:10px; line-height:1.3; margin-top:2px; }
+.profit-chart { display:flex; flex-direction:column; gap:6px; }
+.profit-bars { display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); gap:3px; align-items:end; min-height:150px; }
+.profit-col { display:flex; flex-direction:column; align-items:center; min-width:0; }
+.profit-pos, .profit-neg { width:100%; height:56px; display:flex; align-items:flex-end; justify-content:center; }
+.profit-pos { align-items:flex-end; }
+.profit-neg { align-items:flex-start; }
+.profit-pos i, .profit-neg i { display:block; width:70%; min-height:2px; border-radius:2px; }
+.profit-zero { width:100%; height:1px; background:var(--line); }
+.profit-label { font-size:8px; color:var(--muted); margin-top:4px; white-space:nowrap; }
+.profit-legend { display:flex; justify-content:space-between; gap:8px; font-size:10px; flex-wrap:wrap; }
+
+@media (max-width: 1100px) {
+  .rs-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .quarterly-panels { grid-template-columns:1fr; }
+  .rs-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .profit-bars { grid-template-columns:repeat(8,minmax(0,1fr)); row-gap:8px; }
+}
+
+.overview-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.overview-panels > div { min-width: 0; }
+.overview-panels > div > .panel { height: 100%; }
+@media (max-width: 1000px) { .overview-panels { grid-template-columns: 1fr; } }

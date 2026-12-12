@@ -153,6 +153,7 @@ export async function getMovers(index: IndexCode, sessions: 1 | 5 | 21, withoutV
 
 interface FlowRow { date: string; buy: number; sell: number; net: number }
 const FLOW_WINDOWS = [1, 5, 21, 252];
+const RS_WINDOWS = [5, 21, 60, 252];
 
 async function flowRows(table: "foreign_index_daily" | "foreign_stock_daily", col: "index_code" | "symbol", key: string) {
   return query<FlowRow>(
@@ -164,6 +165,20 @@ function sumWindow(rows: Map<string, FlowRow>, dates: string[]) {
   return dates.reduce(
     (s, d) => ({ buy: s.buy + (rows.get(d)?.buy ?? 0), sell: s.sell + (rows.get(d)?.sell ?? 0), net: s.net + (rows.get(d)?.net ?? 0) }),
     { buy: 0, sell: 0, net: 0 });
+}
+
+/** Relative Strength vs benchmark in percent: ((1+Rs)/(1+Rb)-1)*100. */
+function relativeStrength(stockCloses: (number | null)[], vniCloses: (number | null)[], sessions: number) {
+  if (stockCloses.length <= sessions || vniCloses.length <= sessions) return null;
+  const sNow = stockCloses.at(-1);
+  const sPrev = stockCloses.at(-1 - sessions);
+  const bNow = vniCloses.at(-1);
+  const bPrev = vniCloses.at(-1 - sessions);
+  if ([sNow, sPrev, bNow, bPrev].some((v) => v == null || v <= 0)) return null;
+  const rs = ((sNow as number) / (sPrev as number)) - 1;
+  const rb = ((bNow as number) / (bPrev as number)) - 1;
+  if (1 + rb === 0) return null;
+  return (((1 + rs) / (1 + rb)) - 1) * 100;
 }
 
 export async function getForeignFlow(index: IndexCode, symbol: string | null) {
@@ -208,8 +223,18 @@ export async function getForeignFlow(index: IndexCode, symbol: string | null) {
       returnVsVni: stockReturn !== null && vniReturn !== null ? stockReturn - vniReturn : null,
     };
   });
+  const rs = symbol ? RS_WINDOWS.map((n) => {
+    const value = relativeStrength(stockCloses, stockVniCloses, n);
+    const stockReturn = periodReturn(stockCloses, n);
+    const vniReturn = periodReturn(stockVniCloses, n);
+    let signal: "Outperforming" | "Neutral" | "Underperforming" | null = null;
+    if (value !== null) signal = value > 0 ? "Outperforming" : value < 0 ? "Underperforming" : "Neutral";
+    return { sessions: n, value, signal, stockReturn, vniReturn, partial: stockCloses.length <= n };
+  }) : null;
+
   return {
     index, symbol, stockAsOf, indexAsOf: indexDates.at(-1) ?? null, basis: "incl. put-through", latestSession: dates.at(-1) ?? null, windows,
+    rs,
     daily: indexDates.slice(-21).map((d) => ({ date: d, net: indexRows.get(d)?.net ?? 0 })).filter(() => indexRows.size > 0),
   };
 }
@@ -256,6 +281,20 @@ export async function getHealth(symbol: string) {
     asOf: { price: lastStockDate ?? null, fundamentals: snapshot?.metrics.latestPeriod ?? null },
     hasData: stock.length > 0 || Boolean(snapshot),
   };
+}
+
+export async function getProfitHistory(symbol: string) {
+  try {
+    const rows = await query<{ year: number; quarter: number; revenue: number | null; netProfit: number | null; eps: number | null }>(
+      `SELECT year, quarter, revenue, net_profit AS "netProfit", eps
+       FROM financial_period
+       WHERE symbol = $1 AND period_type = 'quarterly'
+       ORDER BY year DESC, quarter DESC LIMIT 16`, [symbol]);
+    return rows.reverse();
+  } catch {
+    // Table may not exist yet on older deployments.
+    return [] as { year: number; quarter: number; revenue: number | null; netProfit: number | null; eps: number | null }[];
+  }
 }
 
 export async function getSymbols() {

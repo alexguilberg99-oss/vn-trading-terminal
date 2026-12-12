@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản trị nhận định · VN Market Terminal</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css"></head>
+<body>
+<header class="topbar"><a href="index.html" class="logo" aria-label="Trang chủ VN Terminal">VN</a>
+<nav><a href="index.html" aria-current="page">Tổng quan</a><a href="stocks.html">Cổ phiếu</a><a href="profile-reference.html">Profile</a><a href="product-showcase.html">Sản phẩm</a></nav></header>
+<main class="admin-page"><section class="panel admin-card"><p class="eyebrow">CẬP NHẬT HẰNG NGÀY</p><h1>Nhận định chuyên gia</h1><p class="muted">Bài viết được đăng công khai trên Terminal sau khi xuất bản.</p>
+<form class="admin-form" id="login"><label>Mật khẩu quản trị<input type="password" autocomplete="current-password" id="pw"></label><button type="submit">Đăng nhập</button></form>
+<form class="admin-form" id="publish"><label>Tiêu đề<input id="t" maxlength="180" placeholder="Nhận định thị trường hôm nay"></label><label>Nội dung<textarea id="b" maxlength="12000" rows="8"></textarea></label><button class="cta" type="submit">Đăng nhận định</button></form>
+<p role="status" class="admin-message" id="msg" hidden></p>
+<h2>Bài đã đăng</h2><div id="posts"><article class="admin-post"><h3>Nhận định thị trường hôm nay (nội dung mẫu)</h3><p class="muted">10/12/2026</p><p>Đây là bài viết mẫu giữ chỗ.</p></article></div>
+</section></main>
+<footer class="foot">Dữ liệu cuối ngày từ FHSC Open API. Chỉ nhằm mục đích cung cấp thông tin, không phải khuyến nghị đầu tư.</footer>
+<script>
+const msg=document.getElementById('msg'),say=t=>{msg.hidden=false;msg.textContent=t};
+let authed=false;
+document.getElementById('login').addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('pw').value){authed=true;say('Đã đăng nhập quyền quản trị.')}else say('Sai mật khẩu quản trị.')});
+document.getElementById('publish').addEventListener('submit',e=>{e.preventDefault();const t=document.getElementById('t').value.trim(),b=document.getElementById('b').value.trim();
+ if(!authed)return say('Cần đăng nhập quyền quản trị.');if(!t||!b)return say('Cần nhập tiêu đề và nội dung.');
+ const a=document.createElement('article');a.className='admin-post';const h=document.createElement('h3');h.textContent=t;const d=document.createElement('p');d.className='muted';d.textContent=new Date().toLocaleString('vi-VN');const p=document.createElement('p');p.textContent=b;a.append(h,d,p);document.getElementById('posts').prepend(a);e.target.reset();say('Đã đăng bài nhận định.')});
+</script></body></html>
