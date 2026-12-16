@@ -1,31 +1,13 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { query } from "../../lib/db";
-import { CUSTOMER_COOKIE, hashToken, isAccessAllowed } from "../../lib/paidAccess";
+import { isLibraryAuthed } from "../../lib/libraryAuth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-async function isAuthed() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(CUSTOMER_COOKIE)?.value;
-  if (!token) return false;
-  const tokenHash = hashToken(token);
-  const rows = await query<any>(
-    `SELECT c.access_status
-     FROM paid_session s JOIN paid_customer c ON c.id = s.customer_id
-     WHERE s.token_hash = $1 AND s.expires_at > now() LIMIT 1`,
-    [tokenHash]
-  );
-  const row = rows[0];
-  return !!row && isAccessAllowed(row.access_status);
-}
-
 export async function GET(request: Request) {
-  const ok = await isAuthed();
-  if (!ok) {
+  if (!(await isLibraryAuthed())) {
     const url = new URL("/account/login", request.url);
     url.searchParams.set("next", "/library");
     return NextResponse.redirect(url, 303);
@@ -34,10 +16,10 @@ export async function GET(request: Request) {
   const filePath = path.join(process.cwd(), "src", "content", "LIBRARY.html");
   let html = await readFile(filePath, "utf8");
 
-  // Rewrite local image refs to /library-assets/...
-  html = html.replace(/src="(?!https?:|data:|\/)([^"]+)"/g, (_m, p1) => 'src="/library-assets/' + encodeURI(p1) + '"');
+  // Rewrite local image refs through an authenticated asset route.
+  html = html.replace(/src="(?!https?:|data:|\/)([^"]+)"/g, (_m, p1) =>
+    `src="/library/asset?name=${encodeURIComponent(p1)}"`);
 
-  // Inject a small top bar with logout link (non-invasive)
   const logoutBar = `
   <div style="position:fixed;top:10px;right:12px;z-index:99999;font-family:Arial,sans-serif">
     <form action="/api/auth/logout" method="post" style="margin:0">

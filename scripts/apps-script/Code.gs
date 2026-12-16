@@ -127,7 +127,7 @@ function sendLibraryAccessEmail_(toEmail, orderCode, amountVnd, customerId, pass
 function sendProductEmail_(toEmail, orderCode, amountVnd, productId, productName) {
   const formattedAmount = Number(amountVnd).toLocaleString('vi-VN') + ' VNĐ';
   const subject = `${CONFIG.STORE_NAME} - Xác nhận đăng ký ${productName}`;
-  const isCourse = productId === 'investment-course';
+  const isCourse = productId === 'investment-course' || productId.indexOf('investment-course-') === 0;
   const isConsult = productId === 'investment-consulting';
   const lines = [
     'Chào bạn,',
