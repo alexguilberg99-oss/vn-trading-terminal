@@ -8,7 +8,7 @@ import Heatmap from "./Heatmap";
 import IndexCard from "./IndexCard";
 import IndexMovers from "./IndexMovers";
 import SessionStats from "./SessionStats";
-import TradingViewWidget from "./TradingViewWidget";
+import HodlChartWidget from "./HodlChartWidget";
 import InsightsPanel from "./InsightsPanel";
 import { ProfitHistoryPanel, RsPanel } from "./StockFundamentals";
 import { useApi } from "./shared";
@@ -67,7 +67,7 @@ export default function Terminal() {
         </div>
         {mode === "stocks" && selected ? (
           <div className="row half stock-workspace">
-            <section className="panel stock-chart"><header><h2>{selected} · Biểu đồ giá</h2><span className="badge">TradingView</span></header><TradingViewWidget symbol={selected} /></section>
+            <section className="panel stock-chart"><header><h2>{selected} · Biểu đồ giá</h2><span className="badge">HODL.VN</span></header><HodlChartWidget symbol={selected} /></section>
             <div className="stock-details">
               <ForeignFlowPanel index={index} symbol={selected} data={flow.data} error={flow.error} />
               <div className="quarterly-panels">

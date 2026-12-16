@@ -68,7 +68,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Chuyển đến nội dung</a>
-  <header class="site-header"><div class="site-brand"><img class="site-brand-mark" src="/logo/Gold-and-Navy-on-dark-symbol-128px.png" alt="" aria-hidden="true" style="width:34px;height:34px;border-radius:10px;display:block;object-fit:contain;background:transparent"><span>HOÀNG TRỌNG NGHĨA</span></div><nav class="site-nav" aria-label="Điều hướng chính"><a href="index.html">Terminal</a><a href="profile-reference.html">Profile</a><a href="product-showcase.html" aria-current="page">Sản phẩm</a></nav></header>
+  <header class="site-header"><div class="site-brand"><span class="site-brand-mark" aria-hidden="true">VN</span><span>Nghĩa's Insight</span></div><nav class="site-nav" aria-label="Điều hướng chính"><a href="index.html">Terminal</a><a href="profile-reference.html">Profile</a><a href="product-showcase.html" aria-current="page">Sản phẩm</a></nav></header>
   <div class="topline"></div>
   <main id="main" class="wrap"><div class="layout">
     <div>
@@ -84,13 +84,39 @@
     <aside class="purchase" aria-label="Đăng ký và thanh toán">
       <div class="purchase-head"><span class="eyebrow">Phí thư viện</span><div class="price">750.000₫ <small>/ tháng</small></div><p>Đăng ký theo tháng · Truy cập trên trang web online</p></div>
       <form class="pay-area" id="paymentForm">
-        <h2>Đăng ký thư viện</h2><p class="pay-help">Nhập email để nhận hướng dẫn đăng ký và xác nhận sau khi thanh toán.</p>
-        <label for="email">Email của bạn</label><input class="email" id="email" name="email" type="email" placeholder="ban@example.com" required>
-        <div class="qr-placeholder" aria-label="Khu vực mã QR thanh toán placeholder"><div>
-          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M5 5h20v20H5zM9 9v12h12V9zM39 5h20v20H39zM43 9v12h12V9zM5 39h20v20H5zM9 43v12h12V43z" fill="currentColor"/><path d="M32 5h4v8h-4zM29 17h7v4h-7zM31 28h7v6h-7zM42 31h5v5h-5zM53 29h6v4h-6zM29 40h5v5h-5zM37 40h4v9h-4zM46 43h5v4h-5zM28 52h8v7h-8zM43 53h5v6h-5zM54 51h5v8h-5z" fill="currentColor"/></svg><br>QR thanh toán<br>thay bằng mã thật
-        </div></div><div class="qr-caption">Quét mã QR bằng ứng dụng ngân hàng</div>
-        <button class="pay-button" type="submit">Tiếp tục đăng ký</button><p class="fineprint">QR thanh toán và quy trình xác nhận là placeholder. Vui lòng cập nhật trước khi sử dụng.</p>
+        <h2 id="payTitle">Đăng ký thư viện</h2>
+        <p class="pay-help" id="payHelp">Nhập email để bắt đầu. Ở bước tiếp theo bạn sẽ thấy mã QR và hướng dẫn thanh toán.</p>
+        <label for="email">Email của bạn</label>
+        <input class="email" id="email" name="email" type="email" placeholder="ban@example.com" autocomplete="email" required>
+        <div class="password-area" id="passwordArea" hidden>
+          <label for="password">Mật khẩu thư viện</label>
+          <input class="email" id="password" name="password" type="password" placeholder="Nhập mật khẩu của bạn" autocomplete="current-password">
+          <p class="password-hint">Mật khẩu đã được gửi trong email xác nhận mua hàng.</p>
+        </div>
+        <button class="pay-button" type="submit" id="payPrimary">Tiếp tục thanh toán</button>
+        <p class="fineprint" id="payFineprint">Email dùng để gửi xác nhận mua hàng và thông tin truy cập thư viện.</p>
       </form>
+      <div class="pay-area" id="payStep2" hidden tabindex="-1">
+        <h2>Thanh toán thư viện</h2>
+        <p class="pay-help">Quét mã QR dưới đây bằng ứng dụng ngân hàng để hoàn tất thanh toán.</p>
+        <div style="display:flex;justify-content:center;margin:14px 0 10px"><img src="/QR.jpg" alt="Mã QR thanh toán Thư viện chứng khoán" style="width:220px;max-width:100%;border:1px solid #e4e8eb;border-radius:8px;background:#fff"></div>
+        <p class="qr-caption">Quét mã QR bằng ứng dụng ngân hàng</p>
+        <ol class="pay-steps">
+          <li>Mở ứng dụng ngân hàng trên điện thoại và chọn <strong>Quét mã QR</strong>.</li>
+          <li>Quét mã QR ở trên.</li>
+          <li>Kiểm tra số tiền <strong>750.000₫</strong> và ghi nội dung chuyển khoản là email của bạn.</li>
+          <li>Xác nhận giao dịch, sau đó bấm <strong>Đăng ký</strong> bên dưới.</li>
+        </ol>
+        <p class="pay-email-note">Xác nhận sẽ được gửi tới <strong id="payEmail">email của bạn</strong>. <button type="button" class="link-btn" id="backToEmail">Đổi email</button></p>
+        <button class="pay-button" type="button" id="paidButton">Đăng ký</button>
+        <p class="fineprint">Chỉ bấm “Đăng ký” sau khi bạn đã chuyển khoản thành công. Hệ thống sẽ ghi nhận và gửi thông tin đăng nhập qua email.</p>
+      </div>
+      <div class="pay-area pay-area--done" id="payStep3" hidden tabindex="-1" role="status" aria-live="polite">
+        <div class="done-badge" aria-hidden="true">✓</div>
+        <h2>Cảm ơn bạn đã thanh toán</h2>
+        <p class="done-copy">Bạn sẽ nhận được một email xác nhận mua hàng tại địa chỉ <strong id="doneEmail">email của bạn</strong>. Vui lòng chờ trong ít phút rồi kiểm tra hộp thư đến (kể cả mục Thư rác/Spam).</p>
+        <p class="done-copy"><strong>Mật khẩu truy cập Thư viện chứng khoán</strong> sẽ được gửi kèm trong email này. Hãy đọc kỹ email để biết cách đăng nhập và bắt đầu học.</p>
+      </div>
     </aside>
   </div></main>
   <footer><div class="wrap">HOÀNG TRỌNG NGHĨA · Sản phẩm &amp; dịch vụ đầu tư</div></footer>
@@ -103,12 +129,72 @@
   </button>
   <a class="product-back-button" href="product-showcase.html"><svg class="product-back-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Xem các sản phẩm</span></a>
   <script>
-    const launch=document.getElementById('chatLaunch'),panel=document.getElementById('chatPanel');
-    function setChat(open){panel.classList.toggle('open',open);panel.setAttribute('aria-hidden',String(!open));launch.setAttribute('aria-expanded',String(open))}
-    launch.addEventListener('click',()=>setChat(!panel.classList.contains('open')));
-    document.getElementById('chatClose').addEventListener('click',()=>setChat(false));
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')setChat(false)});
-    document.getElementById('paymentForm').addEventListener('submit',e=>{e.preventDefault();if(e.currentTarget.reportValidity())alert('Đây là giao diện mẫu, chưa kết nối thanh toán. Hãy cập nhật QR và quy trình xác nhận trước khi sử dụng.')});
+  (function(){
+    var paymentForm=document.getElementById('paymentForm');
+    var payStep2=document.getElementById('payStep2');
+    var payStep3=document.getElementById('payStep3');
+    var emailInput=document.getElementById('email');
+    var payEmail=document.getElementById('payEmail');
+    var doneEmail=document.getElementById('doneEmail');
+    var card=document.querySelector('.purchase');
+    var currentOrder=null;
+    function makeOrderCode(){
+      var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; var out='DH';
+      var arr=new Uint32Array(8);
+      if(window.crypto&&window.crypto.getRandomValues){ window.crypto.getRandomValues(arr); for(var i=0;i<arr.length;i++) out+=chars[arr[i]%chars.length]; }
+      else { for(var j=0;j<8;j++) out+=chars[Math.floor(Math.random()*chars.length)]; }
+      return out;
+    }
+    paymentForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!paymentForm.reportValidity()) return;
+      var email=emailInput.value.trim();
+      currentOrder={ orderCode: makeOrderCode(), email: email, amount: 750000, productId: 'thu-vien-chung-khoan' };
+      payEmail.textContent=email; doneEmail.textContent=email;
+      paymentForm.hidden=true; payStep2.hidden=false; card.scrollTop=0; payStep2.focus({preventScroll:true});
+    });
+    document.getElementById('backToEmail').addEventListener('click', function(){ payStep2.hidden=true; paymentForm.hidden=false; card.scrollTop=0; emailInput.focus(); });
+    document.getElementById('paidButton').addEventListener('click', async function(){
+      if(!currentOrder) return;
+      var btn=document.getElementById('paidButton');
+      btn.disabled=true; btn.textContent='Đang ghi nhận...';
+      try{
+        var res=await fetch('/api/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(currentOrder)});
+        var data=await res.json().catch(function(){return {};});
+        if(!res.ok || !data.ok) throw new Error(data.error || 'Không thể ghi nhận đăng ký.');
+        if(data.orderCode) currentOrder.orderCode=data.orderCode;
+        var note=document.querySelector('#payStep3 .done-copy');
+        if(note && data.message) note.textContent=data.message + ' Mã đơn hàng: ' + (data.orderCode||currentOrder.orderCode) + (data.customerId ? ('. Mã khách hàng: ' + data.customerId) : '') + '.';
+        payStep2.hidden=true; payStep3.hidden=false; card.scrollTop=0; payStep3.focus({preventScroll:true});
+      }catch(err){
+        alert(err.message || 'Có lỗi xảy ra. Vui lòng thử lại.');
+        btn.disabled=false; btn.textContent='Đăng ký';
+      }
+    });
+  })();
+  </script>
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6b214be94a8bfb43cb35ca7a/1k9t112me';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
+  <script>
+    (function(){
+      var btn=document.getElementById('chatLaunch');
+      if(!btn) return;
+      btn.addEventListener('click', function(){
+        if(window.Tawk_API && typeof window.Tawk_API.maximize === 'function'){ window.Tawk_API.maximize(); }
+        else { window.open('https://tawk.to/chat/6b214be94a8bfb43cb35ca7a/1k9t112me','_blank'); }
+      });
+    })();
   </script>
 </body>
 </html>
