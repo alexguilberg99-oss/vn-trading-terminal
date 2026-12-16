@@ -5,11 +5,13 @@ export const CUSTOMER_COOKIE = "vn_customer_session";
 const SESSION_TTL_DAYS = 30;
 
 export type AccessStatus = "PROVISIONAL" | "ACTIVE" | "REVOKED";
-export type ProductId = "thu-vien-chung-khoan" | "investment-course" | "investment-consulting";
+export type ProductId = "thu-vien-chung-khoan" | "investment-course" | "investment-course-3-nguyen-tac" | "investment-course-kien-thuc-co-ban" | "investment-consulting";
 
 export const PRODUCTS: Record<ProductId, { name: string; amount: number; grantsAccess: boolean; accessMonths?: number }> = {
   "thu-vien-chung-khoan": { name: "Thư viện chứng khoán", amount: 750000, grantsAccess: true, accessMonths: 1 },
   "investment-course": { name: "Khóa học đầu tư", amount: 3000000, grantsAccess: false },
+  "investment-course-3-nguyen-tac": { name: "Khóa học: 3 nguyên tắc & Kỹ thuật giao dịch của Nghĩa", amount: 10000000, grantsAccess: false },
+  "investment-course-kien-thuc-co-ban": { name: "Khóa học: Kiến thức cơ bản về tài chính chứng khoán", amount: 2000000, grantsAccess: false },
   "investment-consulting": { name: "Tư vấn đầu tư 1-1", amount: 3000000, grantsAccess: false },
 };
 

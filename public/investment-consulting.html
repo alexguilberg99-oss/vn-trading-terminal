@@ -68,7 +68,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Chuyển đến nội dung</a>
-  <header class="site-header"><div class="site-brand"><img class="site-brand-mark" src="/logo/Gold-and-Navy-on-dark-symbol-128px.png" alt="" aria-hidden="true" style="width:34px;height:34px;border-radius:10px;display:block;object-fit:contain;background:transparent"><span>Nghĩa's Insight</span></div><nav class="site-nav" aria-label="Điều hướng chính"><a href="/">Terminal</a><a href="profile-reference.html">Profile</a><a href="product-showcase.html" aria-current="page">Sản phẩm</a></nav></header>
+  <header class="site-header"><div class="site-brand"><span class="site-brand-mark" aria-hidden="true">VN</span><span>Nghĩa's Insight</span></div><nav class="site-nav" aria-label="Điều hướng chính"><a href="index.html">Terminal</a><a href="profile-reference.html">Profile</a><a href="product-showcase.html" aria-current="page">Sản phẩm</a></nav></header>
   <div class="topline"></div>
   <main id="main" class="wrap"><div class="layout">
     <div>
@@ -81,109 +81,56 @@
         <h2>Nội dung trao đổi</h2><div class="outline"><ul><li><span class="session-number">01</span>Làm rõ vấn đề và mục tiêu đầu tư cụ thể</li><li><span class="session-number">02</span>Trao đổi về danh mục đang bị lỗ hoặc nhu cầu thiết kế danh mục</li><li><span class="session-number">03</span>Chia sẻ phương pháp đầu tư đang được áp dụng</li><li><span class="session-number">04</span>Hỗ trợ trả lời tin nhắn trong 3 tháng để áp dụng nội dung tư vấn</li></ul></div>
       </section>
     </div>
-      <aside class="purchase" aria-label="Đăng ký và thanh toán">
-    <div class="purchase-head"><span class="eyebrow">Phí tư vấn</span><div class="price">3.000.000₫ <small>/ buổi</small></div><p>Buổi tư vấn kéo dài 1–2 tiếng · Hình thức online</p></div>
-    <div class="pay-area" id="checkoutBox" data-product-id="investment-consulting" data-amount="3000000" data-bank="MB" data-account="0000000000" data-account-name="HOANG TRONG NGHIA">
-      <div id="emailStep">
-        <h2>Đăng ký</h2><p class="pay-help">Nhập email để nhận mã QR thanh toán và xác nhận đặt lịch tư vấn.</p>
-        <label for="email">Email của bạn</label><input class="email" id="email" name="email" type="email" placeholder="ban@example.com" required>
-        <button class="pay-button" type="button" id="showQrBtn">Tiếp tục đăng ký</button>
-        <p class="fineprint">Bạn sẽ nhận mã QR VietQR và mã đơn hàng để chuyển khoản đúng nội dung.</p>
-      </div>
-      <div id="qrStep" style="display:none">
-        <h2>Chuyển khoản VietQR</h2>
-        <p class="pay-help">Quét mã QR bằng ứng dụng ngân hàng. Giữ nguyên nội dung chuyển khoản.</p>
-        <img id="vietqrImg" alt="Mã VietQR" style="display:block;width:220px;max-width:100%;margin:14px auto 10px;border:1px solid #e4e8eb;border-radius:8px;background:#fff" />
-        <div class="qr-caption">Quét mã QR bằng ứng dụng ngân hàng để thanh toán</div>
-        <div style="margin-top:14px;padding:12px 14px;border:1px solid #edf0f1;border-radius:8px;background:#fff;font-size:14px;line-height:1.7">
-          <div><span style="color:#69717a">Số tiền:</span> <strong id="amountText"></strong></div>
-          <div><span style="color:#69717a">Nội dung CK:</span> <strong id="orderCodeText"></strong></div>
-          <div><span style="color:#69717a">Email:</span> <strong id="emailText"></strong></div>
+    <aside class="purchase" aria-label="Đăng ký">
+      <div class="purchase-head"><span class="eyebrow">Phí tư vấn</span><div class="price">3.000.000₫ <small>/ buổi</small></div><p>Buổi tư vấn kéo dài 1–2 tiếng · Hình thức online</p></div>
+      <form class="pay-area" id="paymentForm">
+        <h2>Đặt lịch tư vấn</h2>
+        <p class="pay-help">Nhập email để đăng ký cho sản phẩm. Khi bạn bấm Đăng ký, yêu cầu của bạn sẽ được gửi lên hệ thống để xử lý.</p>
+        <label for="email">Email của bạn</label>
+        <input class="email" id="email" name="email" type="email" placeholder="ban@example.com" autocomplete="email" required>
+        <button class="pay-button" type="submit">Đăng ký</button>
+        <p class="fineprint">Email dùng để gửi xác nhận đăng ký và thông tin buổi tư vấn.</p>
+      </form>
+      <div class="pay-area pay-area--done" id="payStep3" hidden tabindex="-1" role="status" aria-live="polite">
+        <div class="done-badge" aria-hidden="true">✓</div>
+        <h2>Cảm ơn bạn đã đăng ký</h2>
+        <p class="done-copy">Bạn sẽ nhận được một email xác nhận đăng ký tại địa chỉ <strong id="doneEmail">email của bạn</strong>. Vui lòng chờ trong ít phút rồi kiểm tra hộp thư đến (kể cả mục Thư rác/Spam).</p>
+        <p class="done-copy"><strong>Hoàng Trọng Nghĩa</strong> — nhà sáng lập thương hiệu — sẽ đích thân liên hệ và đồng hành riêng cùng bạn để sắp xếp buổi tư vấn 1-1 trong thời gian sớm nhất. Bạn cũng có thể chủ động kết nối với Nghĩa qua các kênh dưới đây:</p>
+        <div class="contact-block">
+          <a class="contact-btn" href="https://zalo.me/0778240539" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.6-3.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg>
+            <span>Nhắn Zalo</span>
+          </a>
+          <div class="contact-phone">
+            <span class="contact-phone-label">SĐT</span>
+            <a class="contact-phone-number" href="tel:0778240539">0778240539</a>
+            <button type="button" class="copy-btn" data-copy="0778240539" aria-label="Sao chép số điện thoại">Sao chép</button>
+          </div>
         </div>
-        <button class="pay-button" type="button" id="confirmPaidBtn" style="margin-top:16px">Tôi đã chuyển khoản</button>
-        <button type="button" id="backToEmailBtn" style="display:block;width:100%;margin-top:10px;padding:10px 16px;border:1px solid #d7dde1;border-radius:6px;background:#fff;color:#555d64;font-weight:500;cursor:pointer">Quay lại</button>
-        <p class="fineprint">Sau khi bấm xác nhận, hệ thống sẽ ghi nhận đơn và gửi email cho bạn. Thanh toán được xác nhận thủ công bởi Nghĩa's Insight.</p>
       </div>
-      <div id="doneStep" style="display:none">
-        <h2>Đã ghi nhận đăng ký</h2>
-        <p class="pay-help" id="doneMessage">Chúng tôi đã ghi nhận đăng ký của bạn. Hoàng Trọng Nghĩa sẽ liên hệ qua email/Zalo sau khi xác nhận thanh toán thủ công.</p>
-        <div style="margin-top:14px;padding:12px 14px;border:1px solid #d7eee2;border-radius:8px;background:#f3fbf7;font-size:14px;line-height:1.7">
-          <div><span style="color:#69717a">Mã đơn hàng:</span> <strong id="doneOrderCode"></strong></div>
-          <div id="doneCustomerIdRow" style="display:none"><span style="color:#69717a">Mã khách hàng:</span> <strong id="doneCustomerId"></strong></div>
-          <div><span style="color:#69717a">Trạng thái:</span> <strong>Chờ xác nhận thanh toán thủ công</strong></div>
-        </div>
-        <p class="fineprint" id="doneLoginHint" style="display:none">Bạn có thể dùng mã khách hàng và mật khẩu trong email để <a href="/account/login" style="color:#2f7789">đăng nhập Thư viện</a>.</p>
-      </div>
-      <div id="checkoutError" style="display:none;margin-top:12px;padding:10px 12px;border:1px solid #f2d6d6;border-radius:8px;background:#fff5f5;color:#a33a3a;font-size:14px"></div>
-    </div>
-  </aside>
+    </aside>
   </div></main>
   <footer><div class="wrap">HOÀNG TRỌNG NGHĨA · Sản phẩm &amp; dịch vụ đầu tư</div></footer>
-    <button class="chat-launch" id="chatLaunch" type="button" aria-label="Bạn cần hỗ trợ?">
+  <section class="chat-panel" id="chatPanel" aria-label="Chat hỗ trợ" aria-hidden="true">
+    <div class="chat-head"><span>Hỗ trợ sản phẩm</span><button class="chat-close" id="chatClose" aria-label="Đóng chat">&times;</button></div>
+    <div class="chat-body"><div class="bubble">Bạn có câu hỏi về nội dung hoặc cách đăng ký Tư vấn đầu tư 1-1 không? Mời bạn nhắn tin cho chúng tôi.</div><p class="chat-placeholder">Khu vực này có thể kết nối với Messenger, Zalo hoặc hệ thống chat trực tuyến.</p><input class="chat-input" type="text" placeholder="Nhập câu hỏi của bạn…" aria-label="Nhập câu hỏi"></div>
+  </section>
+  <button class="chat-launch" id="chatLaunch" type="button" aria-expanded="false" aria-controls="chatPanel">
     <svg class="chat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.6-3.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg> Bạn cần hỗ trợ?
   </button>
   <a class="product-back-button" href="product-showcase.html"><svg class="product-back-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Xem các sản phẩm</span></a>
   <script>
-    (function(){
-      var box=document.getElementById('checkoutBox');
-      if(!box) return;
-      var productId=box.getAttribute('data-product-id');
-      var amount=Number(box.getAttribute('data-amount'));
-      var bank=box.getAttribute('data-bank')||'MB';
-      var accountNo=box.getAttribute('data-account')||'';
-      var accountName=box.getAttribute('data-account-name')||'';
-      var emailStep=document.getElementById('emailStep');
-      var qrStep=document.getElementById('qrStep');
-      var doneStep=document.getElementById('doneStep');
-      var errBox=document.getElementById('checkoutError');
-      var currentOrder=null;
-      function showErr(msg){ errBox.style.display='block'; errBox.textContent=msg; }
-      function clearErr(){ errBox.style.display='none'; errBox.textContent=''; }
-      function makeOrderCode(){
-        var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        var out='DH';
-        var arr=new Uint32Array(8);
-        if(window.crypto&&window.crypto.getRandomValues){ window.crypto.getRandomValues(arr); for(var i=0;i<arr.length;i++) out+=chars[arr[i]%chars.length]; }
-        else { for(var j=0;j<8;j++) out+=chars[Math.floor(Math.random()*chars.length)]; }
-        return out;
-      }
-      document.getElementById('showQrBtn').addEventListener('click', function(){
-        clearErr();
-        var email=document.getElementById('email').value.trim();
-        if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showErr('Vui lòng nhập email hợp lệ.'); return; }
-        var orderCode=makeOrderCode();
-        currentOrder={ orderCode:orderCode, email:email, amount:amount, productId:productId };
-        var qrUrl='https://img.vietqr.io/image/'+encodeURIComponent(bank)+'-'+encodeURIComponent(accountNo)+'-compact2.png'
-          + '?amount='+encodeURIComponent(amount)
-          + '&addInfo='+encodeURIComponent(orderCode)
-          + '&accountName='+encodeURIComponent(accountName);
-        document.getElementById('vietqrImg').src=qrUrl;
-        document.getElementById('amountText').textContent=amount.toLocaleString('vi-VN')+' VNĐ';
-        document.getElementById('orderCodeText').textContent=orderCode;
-        document.getElementById('emailText').textContent=email;
-        emailStep.style.display='none'; qrStep.style.display='block'; doneStep.style.display='none';
-      });
-      document.getElementById('backToEmailBtn').addEventListener('click', function(){ clearErr(); qrStep.style.display='none'; emailStep.style.display='block'; });
-      document.getElementById('confirmPaidBtn').addEventListener('click', async function(){
-        if(!currentOrder) return;
-        clearErr();
-        var btn=document.getElementById('confirmPaidBtn');
-        btn.disabled=true; btn.textContent='Đang ghi nhận...';
-        try{
-          var res=await fetch('/api/checkout/confirm', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(currentOrder) });
-          var data=await res.json().catch(function(){ return {}; });
-          if(!res.ok || !data.ok) throw new Error(data.error || 'Không thể ghi nhận đơn hàng.');
-          document.getElementById('doneOrderCode').textContent=data.orderCode || currentOrder.orderCode;
-          if(data.customerId){ document.getElementById('doneCustomerId').textContent=data.customerId; document.getElementById('doneCustomerIdRow').style.display='block'; document.getElementById('doneLoginHint').style.display='block'; }
-          if(data.message) document.getElementById('doneMessage').textContent=data.message;
-          qrStep.style.display='none'; doneStep.style.display='block';
-        }catch(e){
-          showErr(e.message || 'Có lỗi xảy ra. Vui lòng thử lại.');
-          btn.disabled=false; btn.textContent="Tôi đã chuyển khoản";
-        }
-      });
-    })();
+    const launch=document.getElementById('chatLaunch'),panel=document.getElementById('chatPanel');
+    function setChat(open){panel.classList.toggle('open',open);panel.setAttribute('aria-hidden',String(!open));launch.setAttribute('aria-expanded',String(open))}
+    launch.addEventListener('click',()=>setChat(!panel.classList.contains('open')));
+    document.getElementById('chatClose').addEventListener('click',()=>setChat(false));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')setChat(false)});
+    const paymentForm=document.getElementById('paymentForm'),payStep3=document.getElementById('payStep3'),emailInput=document.getElementById('email'),doneEmail=document.getElementById('doneEmail'),card=document.querySelector('.purchase');
+    function makeOrderCode(){ var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; var out='DH'; var arr=new Uint32Array(8); if(window.crypto&&window.crypto.getRandomValues){ window.crypto.getRandomValues(arr); for(var i=0;i<arr.length;i++) out+=chars[arr[i]%chars.length]; } else { for(var j=0;j<8;j++) out+=chars[Math.floor(Math.random()*chars.length)]; } return out; }
+    paymentForm.addEventListener('submit',async e=>{e.preventDefault();if(!paymentForm.reportValidity())return;const email=emailInput.value.trim();const btn=paymentForm.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Đang ghi nhận...';try{const res=await fetch('/api/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderCode:makeOrderCode(),email,amount:3000000,productId:'investment-consulting'})});const data=await res.json().catch(()=>({}));if(!res.ok||!data.ok) throw new Error(data.error||'Không thể ghi nhận đăng ký.');doneEmail.textContent=email;const msg=document.querySelector('#payStep3 .done-copy');if(msg&&data.message) msg.textContent=data.message+' Mã đơn hàng: '+(data.orderCode||'')+'.';paymentForm.hidden=true;payStep3.hidden=false;card.scrollTop=0;payStep3.focus({preventScroll:true});}catch(err){alert(err.message||'Có lỗi xảy ra. Vui lòng thử lại.');btn.disabled=false;btn.textContent='Đăng ký';}});
+    document.querySelectorAll('.copy-btn').forEach(btn=>{btn.addEventListener('click',async()=>{const value=btn.getAttribute('data-copy');try{await navigator.clipboard.writeText(value)}catch(err){const ta=document.createElement('textarea');ta.value=value;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(ignore){}document.body.removeChild(ta)}btn.textContent='Đã sao chép';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Sao chép';btn.classList.remove('copied')},1800)})});
   </script>
+
   <!--Start of Tawk.to Script-->
   <script type="text/javascript">
   var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
@@ -201,17 +148,13 @@
     (function(){
       var btn=document.getElementById('chatLaunch');
       if(!btn) return;
-      btn.addEventListener('click', function(){
+      btn.addEventListener('click', function(e){
+        e.preventDefault(); e.stopImmediatePropagation();
         if(window.Tawk_API && typeof window.Tawk_API.maximize === 'function'){ window.Tawk_API.maximize(); }
         else { window.open('https://tawk.to/chat/6b214be94a8bfb43cb35ca7a/1k9t112me','_blank'); }
-      });
+      }, true);
+      var panel=document.getElementById('chatPanel'); if(panel) panel.style.display='none';
     })();
   </script>
 </body>
 </html>
-
-
-
-
-
-

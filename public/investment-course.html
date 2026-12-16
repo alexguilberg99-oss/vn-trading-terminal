@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Khóa học kỹ năng đầu tư – HOÀNG TRỌNG NGHĨA</title>
+  <title>Khóa học đầu tư – HOÀNG TRỌNG NGHĨA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
   <style>
     :root{--ink:#212327;--muted:#69717a;--line:#e4e8eb;--brand:#2f7789;--blue:#1e73be;--pale:#f4f7f8;--radius:8px}
     *{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 Roboto,Arial,sans-serif}
-    a{color:var(--blue);text-decoration:none}button,input{font:inherit}
+    a{color:var(--blue);text-decoration:none}button,input,select{font:inherit}
     .skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px}.skip:focus{left:8px;z-index:5}
     .topline{height:4px;background:var(--brand)}.hero{background:#f5f7f8;border-bottom:1px solid #edf0f1}
     .wrap{width:min(1120px,calc(100% - 48px));margin:0 auto}.hero .wrap{padding:48px 0 40px}
@@ -21,12 +21,12 @@
     h1{margin:0;font-size:clamp(32px,4vw,48px);line-height:1.16;letter-spacing:-.03em;font-weight:600}
     .hero-copy{max-width:720px;margin:16px 0 0;color:#5f6870;font-size:17px}
     main{padding:40px 0 88px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:40px;align-items:start}
-    .cover-art{display:flex;flex-direction:column;justify-content:space-between;min-height:288px;padding:28px 32px;border:1px solid #dce2e4;border-radius:var(--radius);background:#2f7789;color:#fff}
+    .cover-art{display:flex;flex-direction:column;justify-content:space-between;min-height:288px;padding:28px 32px;border:1px solid #dce2e4;border-radius:var(--radius);background:#2f7789;color:#fff;transition:background-color .2s ease}
     .cover-art.library{background:#2f7789}
     .cover-art.course{background:#4465a2}
     .cover-art.consulting{background:#2f7789}
     .cover-kicker{font-size:13px;letter-spacing:0;font-weight:500;color:#edf4f4}
-    .cover-title{max-width:570px;font-size:clamp(28px,4vw,43px);line-height:1.12;font-weight:600;letter-spacing:-.02em}
+    .cover-title{max-width:640px;font-size:clamp(28px,4vw,43px);line-height:1.12;font-weight:600;letter-spacing:-.02em}
     .cover-caption{font-size:14px;color:#edf4f4}
     .content-section{padding-top:32px}h2{font-size:23px;line-height:1.3;margin:0 0 14px;font-weight:600}
     .description{color:#59616a;margin:0 0 20px}
@@ -38,15 +38,16 @@
     .outline{padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
     .outline ul{margin:0;padding:0;list-style:none}.outline li{padding:12px 0;border-top:1px solid #edf0f1;color:#515a62}
     .outline li:first-child{border-top:0;padding-top:0}.outline li:last-child{padding-bottom:0}
-    .session-number{display:inline-grid;place-items:center;width:27px;height:27px;margin-right:9px;border-radius:50%;background:#eaf2f3;color:var(--brand);font-size:13px;font-weight:600}
+    .session-number{display:inline-grid;place-items:center;width:27px;height:27px;margin-right:9px;border-radius:50%;background:#eaf2f3;color:var(--brand);font-size:13px;font-weight:600;vertical-align:top}
     .purchase{position:sticky;top:20px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 8px 28px #18232b0c;overflow:hidden}
     .purchase-head{padding:22px 24px 18px}.eyebrow{font-size:13px;color:var(--muted)}
     .price{margin:3px 0 8px;font-size:32px;font-weight:600;letter-spacing:-.03em}.price small{font-size:14px;color:var(--muted);font-weight:400;letter-spacing:0}
     .purchase-head p{margin:0;color:var(--muted);font-size:14px}.pay-area{padding:20px 24px 24px;border-top:1px solid var(--line);background:#fbfcfc}
     .pay-area h2{font-size:18px;margin-bottom:5px}.pay-help{margin:0 0 15px;color:var(--muted);font-size:13px}
     label{display:block;margin-bottom:7px;font-size:13px;font-weight:500}
-    .email{width:100%;padding:11px 12px;border:1px solid #cfd5d9;border-radius:6px;background:#fff;color:var(--ink);outline:none}
-    .email:focus{border-color:var(--brand);box-shadow:0 0 0 3px #2f778920}
+    .email,.course-select{width:100%;padding:11px 12px;border:1px solid #cfd5d9;border-radius:6px;background:#fff;color:var(--ink);outline:none}
+    .email:focus,.course-select:focus{border-color:var(--brand);box-shadow:0 0 0 3px #2f778920}
+    .field-gap{margin-top:14px}
     .qr-placeholder{display:grid;place-items:center;width:148px;height:148px;margin:17px auto 10px;border:1px dashed #a9b5ba;border-radius:8px;background:#f5f7f8;color:#6d777e;text-align:center;font-size:12px}
     .qr-placeholder svg{width:70px;height:70px;margin-bottom:4px;opacity:.65}.qr-caption{text-align:center;color:var(--muted);font-size:12px}
     .pay-button{display:block;width:100%;margin-top:17px;padding:12px 16px;border:0;border-radius:6px;background:var(--brand);color:#fff;font-weight:600;cursor:pointer}
@@ -60,130 +61,186 @@
     .chat-placeholder{margin:14px 0 0;color:#858d94;font-size:12px}
     .chat-input{width:100%;margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fafbfb}
     footer{border-top:1px solid #f0f1f2;padding:24px 0;color:#8b9298;font-size:13px}
+    .course-picker{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .course-picker label{margin:0;font-size:13px;color:#5f6870}
+    .course-picker .course-select{width:auto;min-width:min(100%,420px);max-width:100%}
     @media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr) 310px;gap:24px}}
-    @media(max-width:700px){.wrap{width:calc(100% - 32px)}.hero .wrap{padding:34px 0 30px}main{padding:28px 0 70px}.layout{grid-template-columns:1fr}.purchase{position:static;grid-row:1}.content-section{padding-top:12px}}
+    @media(max-width:700px){.wrap{width:calc(100% - 32px)}.hero .wrap{padding:34px 0 30px}main{padding:28px 0 70px}.layout{grid-template-columns:1fr}.purchase{position:static;grid-row:1}.content-section{padding-top:12px}.course-picker .course-select{width:100%}}
     @media(max-width:420px){.facts{grid-template-columns:1fr}.chat-launch{right:14px;bottom:64px}.chat-panel{right:14px;bottom:126px}}
   </style>
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
   <a class="skip" href="#main">Chuyển đến nội dung</a>
-  <header class="site-header"><div class="site-brand"><img class="site-brand-mark" src="/logo/Gold-and-Navy-on-dark-symbol-128px.png" alt="" aria-hidden="true" style="width:34px;height:34px;border-radius:10px;display:block;object-fit:contain;background:transparent"><span>Nghĩa's Insight</span></div><nav class="site-nav" aria-label="Điều hướng chính"><a href="/">Terminal</a><a href="profile-reference.html">Profile</a><a href="product-showcase.html" aria-current="page">Sản phẩm</a></nav></header>
+  <header class="site-header"><div class="site-brand"><span class="site-brand-mark" aria-hidden="true">VN</span><span>Nghĩa's Insight</span></div><nav class="site-nav" aria-label="Điều hướng chính"><a href="index.html">Terminal</a><a href="profile-reference.html">Profile</a><a href="product-showcase.html" aria-current="page">Sản phẩm</a></nav></header>
   <div class="topline"></div>
   <main id="main" class="wrap"><div class="layout">
     <div>
-      <div class="cover-art course"><span class="cover-kicker">Hoàng Trọng Nghĩa · Đầu tư chứng khoán</span><strong class="cover-title">Khóa học kỹ năng đầu tư</strong><span class="cover-caption">Học online · Kỹ năng đầu tư</span></div>
+      <div class="cover-art course" id="courseCover"><span class="cover-kicker">Hoàng Trọng Nghĩa · Đầu tư chứng khoán</span><strong class="cover-title" id="courseTitle">Khóa học đầu tư</strong><span class="cover-caption" id="courseCaption">Học online · Kiến thức và kỹ năng đầu tư</span></div>
+      <div class="course-picker">
+        <label for="courseSelect">Chọn khóa học</label>
+        <select class="course-select" id="courseSelect" aria-label="Chọn khóa học"></select>
+      </div>
       <section class="content-section">
-        <h2>Giới thiệu khóa học</h2><p class="description">Khóa học giảng giải kỹ các mảng kiến thức trong Thư viện chứng khoán, kết hợp case thực tiễn và kinh nghiệm thực chiến. Có hỗ trợ giải thích khi bạn chưa hiểu nội dung. Hình thức học online, lịch học linh hoạt giúp nhà đầu tư học mọi lúc, mọi nơi.</p>
-        <div class="facts"><div class="fact"><span class="fact-label">Học phí</span><span class="fact-value">3.000.000₫</span></div><div class="fact"><span class="fact-label">Hình thức</span><span class="fact-value">Học online</span></div><div class="fact"><span class="fact-label">Số bài</span><span class="fact-value">22~24</span></div><div class="fact"><span class="fact-label">Lịch học</span><span class="fact-value">Linh hoạt</span></div></div>
+        <h2>Giới thiệu khóa học</h2><p class="description" id="courseDescription"></p>
+        <div class="facts">
+          <div class="fact"><span class="fact-label">Học phí</span><span class="fact-value" id="factPrice"></span></div>
+          <div class="fact"><span class="fact-label">Hình thức</span><span class="fact-value">Học online</span></div>
+          <div class="fact"><span class="fact-label">Trọng tâm</span><span class="fact-value" id="factFocus"></span></div>
+          <div class="fact"><span class="fact-label">Phù hợp với</span><span class="fact-value" id="factAudience"></span></div>
+        </div>
       </section>
       <section class="content-section">
-        <h2>Nội dung dự kiến</h2><div class="outline"><ul><li><span class="session-number">01</span>Giảng giải các mảng kiến thức trong Thư viện chứng khoán</li><li><span class="session-number">02</span>Áp dụng lý thuyết vào các case thực tiễn</li><li><span class="session-number">03</span>Kinh nghiệm thực chiến</li><li><span class="session-number">04</span>Hỗ trợ giải đáp và giải thích nội dung chưa rõ</li></ul></div>
+        <h2>Nội dung chính</h2><div class="outline"><ul id="courseOutline"></ul></div>
       </section>
     </div>
-      <aside class="purchase" aria-label="Đăng ký và thanh toán">
-    <div class="purchase-head"><span class="eyebrow">Học phí khóa học</span><div class="price">3.000.000₫</div><p>22~24 bài học · Lịch học linh hoạt</p></div>
-    <div class="pay-area" id="checkoutBox" data-product-id="investment-course" data-amount="3000000" data-bank="MB" data-account="0000000000" data-account-name="HOANG TRONG NGHIA">
-      <div id="emailStep">
-        <h2>Đăng ký</h2><p class="pay-help">Nhập email để nhận mã QR thanh toán và xác nhận đăng ký khóa học.</p>
-        <label for="email">Email của bạn</label><input class="email" id="email" name="email" type="email" placeholder="ban@example.com" required>
-        <button class="pay-button" type="button" id="showQrBtn">Tiếp tục đăng ký</button>
-        <p class="fineprint">Bạn sẽ nhận mã QR VietQR và mã đơn hàng để chuyển khoản đúng nội dung.</p>
-      </div>
-      <div id="qrStep" style="display:none">
-        <h2>Chuyển khoản VietQR</h2>
-        <p class="pay-help">Quét mã QR bằng ứng dụng ngân hàng. Giữ nguyên nội dung chuyển khoản.</p>
-        <img id="vietqrImg" alt="Mã VietQR" style="display:block;width:220px;max-width:100%;margin:14px auto 10px;border:1px solid #e4e8eb;border-radius:8px;background:#fff" />
-        <div class="qr-caption">Quét mã QR bằng ứng dụng ngân hàng để thanh toán</div>
-        <div style="margin-top:14px;padding:12px 14px;border:1px solid #edf0f1;border-radius:8px;background:#fff;font-size:14px;line-height:1.7">
-          <div><span style="color:#69717a">Số tiền:</span> <strong id="amountText"></strong></div>
-          <div><span style="color:#69717a">Nội dung CK:</span> <strong id="orderCodeText"></strong></div>
-          <div><span style="color:#69717a">Email:</span> <strong id="emailText"></strong></div>
+    <aside class="purchase" aria-label="Đăng ký">
+      <div class="purchase-head"><span class="eyebrow">Học phí khóa học</span><div class="price" id="asidePrice"></div><p id="asideMeta">Học online · Đăng ký để được hỗ trợ tiếp nhận</p></div>
+      <form class="pay-area" id="paymentForm">
+        <h2 id="registerTitle">Đăng ký khóa học</h2>
+        <p class="pay-help">Nhập email để đăng ký cho sản phẩm. Khi bạn bấm Đăng ký, yêu cầu của bạn sẽ được gửi lên hệ thống để xử lý.</p>
+        <label for="courseSelectForm">Khóa học đăng ký</label>
+        <select class="course-select" id="courseSelectForm"></select>
+        <div class="field-gap">
+          <label for="email">Email của bạn</label>
+          <input class="email" id="email" name="email" type="email" placeholder="ban@example.com" autocomplete="email" required>
         </div>
-        <button class="pay-button" type="button" id="confirmPaidBtn" style="margin-top:16px">Tôi đã chuyển khoản</button>
-        <button type="button" id="backToEmailBtn" style="display:block;width:100%;margin-top:10px;padding:10px 16px;border:1px solid #d7dde1;border-radius:6px;background:#fff;color:#555d64;font-weight:500;cursor:pointer">Quay lại</button>
-        <p class="fineprint">Sau khi bấm xác nhận, hệ thống sẽ ghi nhận đơn và gửi email cho bạn. Thanh toán được xác nhận thủ công bởi Nghĩa's Insight.</p>
-      </div>
-      <div id="doneStep" style="display:none">
-        <h2>Đã ghi nhận đăng ký</h2>
-        <p class="pay-help" id="doneMessage">Chúng tôi đã ghi nhận đăng ký của bạn. Hoàng Trọng Nghĩa sẽ liên hệ qua email/Zalo sau khi xác nhận thanh toán thủ công.</p>
-        <div style="margin-top:14px;padding:12px 14px;border:1px solid #d7eee2;border-radius:8px;background:#f3fbf7;font-size:14px;line-height:1.7">
-          <div><span style="color:#69717a">Mã đơn hàng:</span> <strong id="doneOrderCode"></strong></div>
-          <div id="doneCustomerIdRow" style="display:none"><span style="color:#69717a">Mã khách hàng:</span> <strong id="doneCustomerId"></strong></div>
-          <div><span style="color:#69717a">Trạng thái:</span> <strong>Chờ xác nhận thanh toán thủ công</strong></div>
+        <button class="pay-button" type="submit">Đăng ký</button>
+        <p class="fineprint">Email dùng để gửi xác nhận đăng ký và thông tin tham gia khóa học.</p>
+      </form>
+      <div class="pay-area pay-area--done" id="payStep3" hidden tabindex="-1" role="status" aria-live="polite">
+        <div class="done-badge" aria-hidden="true">✓</div>
+        <h2>Cảm ơn bạn đã đăng ký</h2>
+        <p class="done-copy">Bạn sẽ nhận được một email xác nhận đăng ký tại địa chỉ <strong id="doneEmail">email của bạn</strong> cho khóa học <strong id="doneCourse">khóa học đã chọn</strong>. Vui lòng chờ trong ít phút rồi kiểm tra hộp thư đến (kể cả mục Thư rác/Spam).</p>
+        <p class="done-copy"><strong>Hoàng Trọng Nghĩa</strong> — nhà sáng lập thương hiệu — sẽ đích thân liên hệ và đồng hành riêng cùng bạn để trao đổi về lộ trình học tập trong thời gian sớm nhất. Bạn cũng có thể chủ động kết nối với Nghĩa qua các kênh dưới đây:</p>
+        <div class="contact-block">
+          <a class="contact-btn" href="https://zalo.me/0778240539" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.6-3.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg>
+            <span>Nhắn Zalo</span>
+          </a>
+          <div class="contact-phone">
+            <span class="contact-phone-label">SĐT</span>
+            <a class="contact-phone-number" href="tel:0778240539">0778240539</a>
+            <button type="button" class="copy-btn" data-copy="0778240539" aria-label="Sao chép số điện thoại">Sao chép</button>
+          </div>
         </div>
-        <p class="fineprint" id="doneLoginHint" style="display:none">Bạn có thể dùng mã khách hàng và mật khẩu trong email để <a href="/account/login" style="color:#2f7789">đăng nhập Thư viện</a>.</p>
       </div>
-      <div id="checkoutError" style="display:none;margin-top:12px;padding:10px 12px;border:1px solid #f2d6d6;border-radius:8px;background:#fff5f5;color:#a33a3a;font-size:14px"></div>
-    </div>
-  </aside>
+    </aside>
   </div></main>
   <footer><div class="wrap">HOÀNG TRỌNG NGHĨA · Sản phẩm &amp; dịch vụ đầu tư</div></footer>
-    <button class="chat-launch" id="chatLaunch" type="button" aria-label="Bạn cần hỗ trợ?">
+  <section class="chat-panel" id="chatPanel" aria-label="Chat hỗ trợ" aria-hidden="true">
+    <div class="chat-head"><span>Hỗ trợ sản phẩm</span><button class="chat-close" id="chatClose" aria-label="Đóng chat">&times;</button></div>
+    <div class="chat-body"><div class="bubble" id="chatBubble">Bạn có câu hỏi về nội dung hoặc cách đăng ký khóa học không? Mời bạn nhắn tin cho chúng tôi.</div><p class="chat-placeholder">Khu vực này có thể kết nối với Messenger, Zalo hoặc hệ thống chat trực tuyến.</p><input class="chat-input" type="text" placeholder="Nhập câu hỏi của bạn…" aria-label="Nhập câu hỏi"></div>
+  </section>
+  <button class="chat-launch" id="chatLaunch" type="button" aria-expanded="false" aria-controls="chatPanel">
     <svg class="chat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.6-3.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg> Bạn cần hỗ trợ?
   </button>
-  <a class="product-back-button" href="product-showcase.html"><svg class="product-back-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Xem các sản phẩm</span></a>
+  <a class="product-back-button" href="product-showcase.html#courses"><svg class="product-back-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Xem các sản phẩm</span></a>
   <script>
-    (function(){
-      var box=document.getElementById('checkoutBox');
-      if(!box) return;
-      var productId=box.getAttribute('data-product-id');
-      var amount=Number(box.getAttribute('data-amount'));
-      var bank=box.getAttribute('data-bank')||'MB';
-      var accountNo=box.getAttribute('data-account')||'';
-      var accountName=box.getAttribute('data-account-name')||'';
-      var emailStep=document.getElementById('emailStep');
-      var qrStep=document.getElementById('qrStep');
-      var doneStep=document.getElementById('doneStep');
-      var errBox=document.getElementById('checkoutError');
-      var currentOrder=null;
-      function showErr(msg){ errBox.style.display='block'; errBox.textContent=msg; }
-      function clearErr(){ errBox.style.display='none'; errBox.textContent=''; }
-      function makeOrderCode(){
-        var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        var out='DH';
-        var arr=new Uint32Array(8);
-        if(window.crypto&&window.crypto.getRandomValues){ window.crypto.getRandomValues(arr); for(var i=0;i<arr.length;i++) out+=chars[arr[i]%chars.length]; }
-        else { for(var j=0;j<8;j++) out+=chars[Math.floor(Math.random()*chars.length)]; }
-        return out;
+    const COURSES = [
+      {slug:'3-nguyen-tac-nghia', title:'3 nguyên tắc & Kỹ thuật giao dịch của Nghĩa', price:'10.000.000₫', caption:'Chương trình chuyên sâu · Phương pháp độc quyền', focus:'Phương pháp thực chiến', audience:'Nhà đầu tư muốn hệ thống hóa tư duy', color:'#2f4f72', description:'Chương trình cao cấp đúc kết toàn bộ phương pháp luận và kỹ thuật giao dịch thực chiến độc quyền từ Hoàng Trọng Nghĩa. Khóa học giải mã công thức đạt lợi nhuận vượt trội và kiểm soát rủi ro tuyệt đối thông qua bộ nguyên tắc sống còn và kỹ thuật giao dịch đã được thực chiến.', outline:['Nguyên tắc 1 — Tối ưu hóa điểm vị thế: nghệ thuật mua thấp – bán cao dựa trên vùng định giá và biên an toàn.','Nguyên tắc 2 — Quản trị tỷ trọng vốn: đi vốn từng phần (chia nhỏ vị thế), loại bỏ tâm lý tất tay (All-in).','Nguyên tắc 3 — Phân bổ danh mục: đa dạng hóa tài sản khoa học để nâng cao tỷ suất sinh lời vượt trội so với lãi suất tiết kiệm.','Kỹ thuật thực chiến: chuẩn hóa kiến thức thị trường ("Cái gì họ biết/làm được – Tôi cũng biết/làm được") để tạo lợi thế phân tích.']},
+      {slug:'kien-thuc-co-ban', title:'Kiến thức cơ bản về tài chính chứng khoán', price:'2.000.000₫', caption:'Học online · Nền tảng tài chính chứng khoán', focus:'Nền tảng thị trường', audience:'Người mới bắt đầu', color:'#8a4a4a', description:'Chương trình nền tảng thiết lập tư duy tài chính hệ thống dành cho nhà đầu tư muốn bước chân vào thị trường chứng khoán bằng một góc nhìn khoa học và kỷ luật. Khóa học cấu trúc toàn diện các trụ cột cốt lõi, giúp học viên loại bỏ tâm lý đầu cơ cảm tính và định hình tư duy của một nhà đầu tư chuyên nghiệp từ những bước đi đầu tiên.', outline:['Bản chất & nguồn gốc: lịch sử hình thành, vai trò huyết mạch của thị trường chứng khoán trong nền kinh tế vĩ mô.','Hệ thống phân loại tài sản: cổ phiếu, trái phiếu, chứng chỉ quỹ, chứng quyền và chứng khoán phái sinh.','Khung pháp lý: hành lang pháp lý và các quy định cốt lõi của thị trường chứng khoán Việt Nam.','Cơ chế vận hành & định giá: cách thị trường tạo ra dòng tiền, cơ chế cung – cầu và thuật ngữ chuyên ngành chuẩn quốc tế.']},
+      {slug:'phan-tich-co-ban', title:'Phân tích cơ bản', price:'6.000.000₫', caption:'Học online · Phân tích doanh nghiệp & định giá', focus:'Doanh nghiệp & định giá', audience:'Nhà đầu tư muốn tự thẩm định', color:'#7f3f42', description:'Chương trình chuyên sâu đào tạo tư duy bóc tách sức khỏe nội tại doanh nghiệp dựa trên nền tảng báo cáo tài chính và quản trị chiến lược thực chiến. Khóa học tập trung giải phẫu 3 trụ cột cốt lõi của một cổ phiếu tăng trưởng bền vững, giúp học viên tự mình thẩm định doanh nghiệp và nhìn thấu giá trị thực của cổ phiếu.', outline:['Giải mã mô hình kinh doanh: cấu trúc vận hành, chuỗi giá trị, nguồn thu, cơ cấu chi phí và rủi ro chu kỳ.','Định vị lợi thế cạnh tranh (Moat): rào cản gia nhập, quy mô, thương hiệu, quyền định giá và tài sản vô hình.','Định giá nội tại chuẩn mực: DCF, P/E, P/B điều chỉnh kết hợp biên an toàn (Margin of Safety).','Đọc và hiểu báo cáo tài chính để đưa ra quyết định đầu tư khách quan, không cảm tính.']},
+      {slug:'phan-tich-ky-thuat', title:'Phân tích kỹ thuật', price:'6.000.000₫', caption:'Học online · Giao dịch định lượng theo hành vi giá', focus:'Hành vi giá & dòng tiền', audience:'Nhà đầu tư muốn tối ưu điểm vào/ra', color:'#73383d', description:'Chương trình huấn luyện hệ thống giao dịch định lượng dựa trên hành vi giá, khối lượng và cấu trúc dòng tiền lớn. Khóa học cung cấp một bộ công cụ khép kín, chuẩn mực, giúp nhà đầu tư chủ động tối ưu hóa điểm mua/bán và kiểm soát biên độ rủi ro tuyệt đối.', outline:['Nền tảng: phân tích kỹ thuật là gì, cách đọc biểu đồ và nến Nhật.','Các công cụ & chỉ báo: MA, Trendline, RSI, MACD, Bollinger Bands, Fibonacci, VSA, Ichimoku, Smart Money Concept (SMC), Bắt đáy.','Quản trị rủi ro trong giao dịch.','Xây dựng hệ thống phân tích khách quan để ra quyết định có kỷ luật.']},
+      {slug:'phan-tich-vi-mo', title:'Phân tích vĩ mô', price:'3.000.000₫', caption:'Học online · Đọc xu hướng kinh tế vĩ mô', focus:'Vĩ mô & dòng vốn', audience:'Nhà đầu tư muốn nhìn bức tranh lớn', color:'#8a5552', description:'Chương trình chiến lược cung cấp khung nhìn toàn cảnh về sự dịch chuyển của các dòng vốn lớn thông qua lăng kính kinh tế vĩ mô. Khóa học giúp nhà đầu tư nắm bắt các biến số cốt lõi định hình xu hướng thị trường và đi trước đón đầu các con sóng lớn.', outline:['Chính sách tiền tệ và lãi suất điều hành.','Cung tiền (M2) và tín dụng toàn nền tảng.','Lạm phát, tỷ giá ngoại tệ và vĩ mô toàn cầu.','Chu kỳ kinh tế và định vị lớp tài sản ưu tiên.']},
+      {slug:'phan-tich-chu-ky', title:'Phân tích chu kỳ', price:'3.000.000₫', caption:'Học online · Chu kỳ kinh tế và thị trường', focus:'Chu kỳ & phân bổ tài sản', audience:'Nhà đầu tư muốn nắm nhịp thị trường', color:'#7a4046', description:'Chương trình chuyên sâu giải mã nhịp điệu vận động tự nhiên của nền kinh tế và thị trường tài chính. Khóa học cung cấp khung phân tích định lượng giúp nhà đầu tư nắm bắt các pha dịch chuyển cốt lõi, đi trước đám đông và chủ động phòng thủ tài sản đúng thời điểm.', outline:['Chu kỳ kinh tế vĩ mô và sự luân chuyển của dòng vốn.','Chu kỳ ngành và nhận diện nhóm ngành dẫn dắt (Leading Sectors).','Các pha thị trường: phục hồi, tăng trưởng, phân phối và suy thoái.','Chiến lược phân bổ tài sản tối ưu theo từng giai đoạn chu kỳ.']},
+      {slug:'tich-san-co-phieu', title:'Tích sản cổ phiếu', price:'3.000.000₫', caption:'Học online · Tích lũy tài sản dài hạn', focus:'Tích sản & lãi kép', audience:'Nhà đầu tư tích lũy dài hạn', color:'#665483', description:'Chương trình chiến lược xây dựng và bảo vệ tài sản dài hạn dựa trên nguyên lý lãi suất kép và triết lý đầu tư giá trị bền vững. Khóa học cung cấp khung giải pháp thực tiễn giúp nhà đầu tư tối ưu hóa dòng tiền nhàn rỗi và xây dựng khối tài sản tăng trưởng vững chãi qua từng chu kỳ kinh tế.', outline:['Bản chất và tư duy cốt lõi của phương pháp tích sản tài sản.','Tiêu chí sàng lọc doanh nghiệp có bảng cân đối kế toán kiên cố và biên lợi nhuận ổn định.','Chiến lược phân bổ vốn định kỳ và tối ưu hóa điểm mua theo biên an toàn cao.','Quản trị tâm lý dài hạn và sức mạnh của lãi suất kép theo thời gian.']},
+      {slug:'quant-trading', title:'Quant trading', price:'3.000.000₫', caption:'Học online · Giao dịch định lượng dựa trên dữ liệu', focus:'Dữ liệu & xác suất', audience:'Nhà đầu tư yêu thích hệ thống hóa', color:'#5a4575', description:'Chương trình chuyên sâu tiếp cận phương pháp giao dịch định lượng hiện đại, loại bỏ hoàn toàn nhiễu động tâm lý và cảm xúc cá nhân. Khóa học cung cấp khung nền tảng khoa học dữ liệu tài chính, giúp nhà đầu tư xây dựng và kiểm chứng chiến lược một cách khách quan, khoa học.', outline:['Bản chất và tư duy cốt lõi của giao dịch định lượng (Quantitative Trading).','Khai thác và xử lý dữ liệu lịch sử thị trường phục vụ xây dựng chiến lược.','Thiết lập, kiểm định (Backtest) và đo lường hiệu suất thuật toán giao dịch.','Quản trị rủi ro định lượng và tối ưu hóa tỷ suất sinh lợi trên hệ thống tự động.']},
+      {slug:'dau-tu-dai-han', title:'Đầu tư dài hạn', price:'3.000.000₫', caption:'Học online · Đầu tư giá trị 3–5 năm', focus:'Giá trị & chất lượng doanh nghiệp', audience:'Nhà đầu tư kiên nhẫn', color:'#6d5a8a', description:'Chương trình chiến lược định vị tầm nhìn đầu tư cấu trúc doanh nghiệp theo khung thời gian trung và dài hạn từ 3 đến 5 năm. Khóa học cung cấp hệ thống phân tích chiều sâu giúp học viên thấu hiểu giá trị nội tại để nắm giữ những cổ phiếu tăng trưởng hàng đầu theo năm tháng.', outline:['Thẩm định năng lực quản trị, tầm nhìn chiến lược và đạo đức của ban lãnh đạo doanh nghiệp.','Đánh giá chu kỳ đầu tư tài sản cố định (CAPEX) và hiệu quả phân bổ nguồn vốn (ROIC).','Nhận diện lợi thế cạnh tranh độc quyền và khả năng tăng trưởng quy mô bền vững.','Xây dựng và quản trị danh mục đầu tư dài hạn với biên an toàn tuyệt đối.']},
+      {slug:'dau-tu-trung-han', title:'Đầu tư trung hạn', price:'3.000.000₫', caption:'Học online · Bắt sóng tăng trưởng theo chu kỳ', focus:'Sóng trung hạn & dòng tiền', audience:'Nhà đầu tư linh hoạt', color:'#604d79', description:'Chương trình chiến lược khai thác các con sóng tăng trưởng theo chu kỳ kinh doanh ngắn và nhịp chuyển dịch dòng tiền theo mùa vụ hoặc kết quả kinh doanh quý. Khóa học giúp nhà đầu tư nắm bắt cơ hội tăng trưởng mạnh mẽ trong ngắn và trung hạn mà không bị nhiễu động bởi biến động ngắn ngày.', outline:['Nhận diện nhóm ngành có tiềm năng bứt phá biên lợi nhuận trong vài tháng đến dưới một năm.','Đọc vị thời điểm dòng tiền tổ chức dịch chuyển qua kết quả kinh doanh và kỳ vọng thị trường.','Định vị điểm mua/bán tối ưu theo cấu trúc sóng trung hạn và quản trị rủi ro biên độ giá.','Tái phân bổ dòng vốn hiệu quả để tối ưu hóa tỷ suất sinh lợi trên mỗi chu kỳ đầu tư.']},
+      {slug:'dau-tu-t-plus', title:'Đầu tư T+', price:'3.000.000₫', caption:'Học online · Giao dịch ngắn hạn trong phiên', focus:'Thanh khoản & kỷ luật T+', audience:'Nhà giao dịch ngắn hạn', color:'#56436f', description:'Chương trình huấn luyện nghệ thuật giao dịch ngắn hạn dựa trên xung lực dòng tiền, thanh khoản bùng nổ và biên độ biến động giá trong phiên. Khóa học trang bị tư duy giao dịch ngắn hạn sắc bén và kỷ luật thép, giúp tối ưu hóa vòng quay vốn trong các nhịp biến động nhanh của thị trường.', outline:['Bản chất và quy chế thanh toán T+ cùng quy luật dịch chuyển của dòng tiền đầu cơ ngắn hạn.','Nhận diện cổ phiếu có tín hiệu bứt phá nền giá và xác nhận dòng tiền lớn tham gia.','Quản trị rủi ro khắt khe: điểm dừng lỗ (Stop-loss) và chốt lời theo cấu trúc cung – cầu thời gian thực.','Kiểm soát tâm lý giao dịch tần suất cao, tránh bẫy "T+ về tài khoản" nhờ tư duy xác suất.']},
+      {slug:'chung-quyen', title:'Chứng quyền', price:'3.000.000₫', caption:'Học online · Đòn bẩy có kiểm soát', focus:'Covered Warrant', audience:'Nhà đầu tư muốn dùng đòn bẩy', color:'#d8bf63', textColor:'#3f3410', description:'Chương trình chuyên sâu nghiên cứu cơ chế định giá và chiến lược giao dịch phái sinh đòn bẩy trên thị trường chứng khoán cơ sở. Khóa học giúp nhà đầu tư làm chủ công cụ đòn bẩy cao để khai thác tối đa biên độ lợi nhuận từ các nhịp bứt phá của cổ phiếu cơ sở với mức vốn tối ưu.', outline:['Bản chất, đặc tính kỹ thuật và cấu trúc vận hành của Chứng quyền có bảo đảm (Covered Warrant) tại Việt Nam.','Các yếu tố tác động đến giá: tỷ lệ chuyển đổi, giá thực hiện, thời gian đáo hạn, độ lệch giá, implied volatility.','Tối ưu hóa tỷ suất sinh lợi trên vốn thông qua đòn bẩy tài chính và quản trị rủi ro gần ngày đáo hạn.','Phòng ngừa rủi ro (Hedging) và nhận diện các bẫy định giá từ nhà phát hành.']},
+      {slug:'trai-phieu', title:'Trái phiếu', price:'3.000.000₫', caption:'Học online · Thu nhập cố định & quản trị rủi ro', focus:'Thu nhập cố định', audience:'Nhà đầu tư ưu tiên an toàn vốn', color:'#d2b85a', textColor:'#3d3310', description:'Chương trình chuyên sâu phân tích cấu trúc tài chính doanh nghiệp và thị trường thu nhập cố định. Khóa học cung cấp khung thẩm định thực chiến giúp nhà đầu tư làm chủ kênh đầu tư an toàn và xây dựng danh mục tài sản vững chãi trước mọi biến động.', outline:['Bản chất, phân loại và cơ chế vận hành của trái phiếu doanh nghiệp và trái phiếu chính phủ.','Thẩm định rủi ro tín dụng, chất lượng tài sản đảm bảo và năng lực thanh khoản dòng tiền trả nợ.','Đọc vị điều khoản pháp lý, điều kiện phát hành và cấu trúc bảo vệ nhà đầu tư trước rủi ro vỡ nợ.','Chiến lược phân bổ dòng vốn vào danh mục thu nhập cố định để bảo vệ vốn gốc và tối ưu lợi suất an toàn.']},
+      {slug:'chung-khoan-phai-sinh', title:'Chứng khoán phái sinh', price:'3.000.000₫', caption:'Học online · Futures & phòng ngừa danh mục', focus:'Futures & hedging', audience:'Nhà đầu tư muốn giao dịch hai chiều', color:'#ccb050', textColor:'#3b3110', description:'Chương trình chuyên sâu nghiên cứu mô hình giao dịch hợp đồng tương lai chỉ số và chiến lược phòng ngừa rủi ro danh mục. Khóa học trang bị tư duy giao dịch phái sinh kỷ luật và sắc bén, giúp nhà đầu tư chủ động tìm kiếm cơ hội sinh lợi trong cả hai chiều tăng/giảm của thị trường.', outline:['Bản chất, cơ chế vận hành và đặc tính đòn bẩy cao của thị trường chứng khoán phái sinh (Futures) tại Việt Nam.','Đọc vị lệnh (Order Flow), xung lực dòng tiền lớn và biến động tâm lý thị trường phái sinh trong phiên.','Quản trị rủi ro khắt khe: hệ thống biên độ, điểm dừng lỗ và chiến lược đi vốn an toàn khi biến động mạnh.','Phòng ngừa rủi ro (Hedging) hiệu quả cho danh mục cổ phiếu cơ sở khi thị trường bước vào pha điều chỉnh.']},
+      {slug:'kinh-te-hoc', title:'Kinh tế học', price:'6.000.000₫', caption:'Học online · Tư duy kinh tế & lịch sử dòng vốn', focus:'Tư duy hệ thống', audience:'Nhà đầu tư muốn hiểu bản chất kinh tế', color:'#556e80', description:'Chương trình chuyên sâu giải mã bản chất cốt lõi của cỗ máy kinh tế qua lăng kính 5.000 năm lịch sử văn minh nhân loại — từ những buổi sơ khai đối mặt với sự khan hiếm tài nguyên cho đến kỷ nguyên số hóa và trí tuệ nhân tạo. Khóa học trang bị cho nhà đầu tư tầm nhìn triết học và tư duy hệ thống để làm chủ dòng vốn trong mọi biến động thời cuộc.', outline:['Giải phẫu cỗ máy kinh tế: bản chất của sự khan hiếm, áp lực sinh tồn và các quy luật định hình trật tự thế giới.','Tiến trình lịch sử tiền tệ & dòng vốn: từ ghi nợ cổ đại, tiền kim loại, bản vị vàng đến tiền pháp định và tín dụng hiện đại.','Tâm lý học hành vi & cơ chế phân bổ: cách chuẩn mực xã hội, tôn giáo và lòng tham chi phối hành vi đám đông trong chu kỳ thị trường.','Tư duy quản trị thực tại: lăng kính độc lập để nhìn thấu chính sách vĩ mô, biến động thời cuộc và dịch chuyển dòng vốn toàn cầu.']}
+    ];
+
+    const params = new URLSearchParams(location.search);
+    const select = document.getElementById('courseSelect');
+    const selectForm = document.getElementById('courseSelectForm');
+
+    function fillSelect(el){
+      el.innerHTML = COURSES.map(c => `<option value="${c.slug}">${c.title} (${c.price})</option>`).join('');
+    }
+    fillSelect(select);
+    fillSelect(selectForm);
+
+    function getCourse(slug){
+      return COURSES.find(c => c.slug === slug) || COURSES[0];
+    }
+
+    function renderCourse(slug, push){
+      const c = getCourse(slug);
+      document.title = c.title + ' – HOÀNG TRỌNG NGHĨA';
+      document.getElementById('courseTitle').textContent = c.title;
+      document.getElementById('courseCaption').textContent = c.caption;
+      document.getElementById('courseDescription').textContent = c.description;
+      document.getElementById('factPrice').textContent = c.price;
+      document.getElementById('factFocus').textContent = c.focus;
+      document.getElementById('factAudience').textContent = c.audience;
+      document.getElementById('asidePrice').innerHTML = c.price;
+      document.getElementById('asideMeta').textContent = 'Học online · Đăng ký để được hỗ trợ tiếp nhận';
+      document.getElementById('registerTitle').textContent = 'Đăng ký khóa học';
+      document.getElementById('chatBubble').textContent = 'Bạn có câu hỏi về nội dung hoặc cách đăng ký khóa học "' + c.title + '" không? Mời bạn nhắn tin cho chúng tôi.';
+      const outline = document.getElementById('courseOutline');
+      outline.innerHTML = c.outline.map((item, i) => `<li><span class="session-number">${String(i+1).padStart(2,'0')}</span>${item}</li>`).join('');
+      const cover = document.getElementById('courseCover');
+      cover.style.background = c.color || '#4465a2';
+      cover.style.color = c.textColor || '#ffffff';
+      cover.querySelectorAll('.cover-kicker,.cover-caption').forEach(el => { el.style.color = c.textColor ? 'rgba(63,52,16,.78)' : ''; });
+      select.value = c.slug;
+      selectForm.value = c.slug;
+      if(push){
+        const url = new URL(location.href);
+        url.searchParams.set('course', c.slug);
+        history.replaceState(null,'',url);
       }
-      document.getElementById('showQrBtn').addEventListener('click', function(){
-        clearErr();
-        var email=document.getElementById('email').value.trim();
-        if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showErr('Vui lòng nhập email hợp lệ.'); return; }
-        var orderCode=makeOrderCode();
-        currentOrder={ orderCode:orderCode, email:email, amount:amount, productId:productId };
-        var qrUrl='https://img.vietqr.io/image/'+encodeURIComponent(bank)+'-'+encodeURIComponent(accountNo)+'-compact2.png'
-          + '?amount='+encodeURIComponent(amount)
-          + '&addInfo='+encodeURIComponent(orderCode)
-          + '&accountName='+encodeURIComponent(accountName);
-        document.getElementById('vietqrImg').src=qrUrl;
-        document.getElementById('amountText').textContent=amount.toLocaleString('vi-VN')+' VNĐ';
-        document.getElementById('orderCodeText').textContent=orderCode;
-        document.getElementById('emailText').textContent=email;
-        emailStep.style.display='none'; qrStep.style.display='block'; doneStep.style.display='none';
-      });
-      document.getElementById('backToEmailBtn').addEventListener('click', function(){ clearErr(); qrStep.style.display='none'; emailStep.style.display='block'; });
-      document.getElementById('confirmPaidBtn').addEventListener('click', async function(){
-        if(!currentOrder) return;
-        clearErr();
-        var btn=document.getElementById('confirmPaidBtn');
-        btn.disabled=true; btn.textContent='Đang ghi nhận...';
-        try{
-          var res=await fetch('/api/checkout/confirm', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(currentOrder) });
-          var data=await res.json().catch(function(){ return {}; });
-          if(!res.ok || !data.ok) throw new Error(data.error || 'Không thể ghi nhận đơn hàng.');
-          document.getElementById('doneOrderCode').textContent=data.orderCode || currentOrder.orderCode;
-          if(data.customerId){ document.getElementById('doneCustomerId').textContent=data.customerId; document.getElementById('doneCustomerIdRow').style.display='block'; document.getElementById('doneLoginHint').style.display='block'; }
-          if(data.message) document.getElementById('doneMessage').textContent=data.message;
-          qrStep.style.display='none'; doneStep.style.display='block';
-        }catch(e){
-          showErr(e.message || 'Có lỗi xảy ra. Vui lòng thử lại.');
-          btn.disabled=false; btn.textContent="Tôi đã chuyển khoản";
-        }
-      });
-    })();
+    }
+
+    const initial = params.get('course');
+    renderCourse(initial || COURSES[0].slug, !!initial);
+
+    select.addEventListener('change', e => { renderCourse(e.target.value, true); window.scrollTo({top:0,behavior:'smooth'}); });
+    selectForm.addEventListener('change', e => { renderCourse(e.target.value, true); });
+
+    const launch=document.getElementById('chatLaunch'),panel=document.getElementById('chatPanel');
+    function setChat(open){panel.classList.toggle('open',open);panel.setAttribute('aria-hidden',String(!open));launch.setAttribute('aria-expanded',String(open))}
+    launch.addEventListener('click',()=>setChat(!panel.classList.contains('open')));
+    document.getElementById('chatClose').addEventListener('click',()=>setChat(false));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')setChat(false)});
+
+    const paymentForm=document.getElementById('paymentForm'),payStep3=document.getElementById('payStep3'),emailInput=document.getElementById('email'),doneEmail=document.getElementById('doneEmail'),doneCourse=document.getElementById('doneCourse'),card=document.querySelector('.purchase');
+    function makeOrderCode(){ var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; var out='DH'; var arr=new Uint32Array(8); if(window.crypto&&window.crypto.getRandomValues){ window.crypto.getRandomValues(arr); for(var i=0;i<arr.length;i++) out+=chars[arr[i]%chars.length]; } else { for(var j=0;j<8;j++) out+=chars[Math.floor(Math.random()*chars.length)]; } return out; }
+    paymentForm.addEventListener('submit', async e=>{
+      e.preventDefault();
+      if(!paymentForm.reportValidity()) return;
+      const email=emailInput.value.trim();
+      const c=getCourse(selectForm.value);
+      const productId = c.slug === 'kien-thuc-co-ban' ? 'investment-course-kien-thuc-co-ban' : 'investment-course-3-nguyen-tac';
+      const amount = c.slug === 'kien-thuc-co-ban' ? 2000000 : 10000000;
+      const btn=paymentForm.querySelector('button[type="submit"]');
+      btn.disabled=true; btn.textContent='Đang ghi nhận...';
+      try{
+        const res=await fetch('/api/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderCode:makeOrderCode(), email, amount, productId})});
+        const data=await res.json().catch(()=>({}));
+        if(!res.ok || !data.ok) throw new Error(data.error || 'Không thể ghi nhận đăng ký.');
+        doneEmail.textContent=email;
+        doneCourse.textContent=c.title;
+        const msg=document.querySelector('#payStep3 .done-copy');
+        if(msg && data.message) msg.textContent=data.message + ' Mã đơn hàng: ' + (data.orderCode||'') + '.';
+        paymentForm.hidden=true;
+        payStep3.hidden=false;
+        card.scrollTop=0;
+        payStep3.focus({preventScroll:true});
+      }catch(err){
+        alert(err.message || 'Có lỗi xảy ra. Vui lòng thử lại.');
+        btn.disabled=false; btn.textContent='Đăng ký';
+      }
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(btn=>{btn.addEventListener('click',async()=>{const value=btn.getAttribute('data-copy');try{await navigator.clipboard.writeText(value)}catch(err){const ta=document.createElement('textarea');ta.value=value;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(ignore){}document.body.removeChild(ta)}btn.textContent='Đã sao chép';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Sao chép';btn.classList.remove('copied')},1800)})});
   </script>
+
   <!--Start of Tawk.to Script-->
   <script type="text/javascript">
   var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
@@ -201,19 +258,13 @@
     (function(){
       var btn=document.getElementById('chatLaunch');
       if(!btn) return;
-      btn.addEventListener('click', function(){
+      btn.addEventListener('click', function(e){
+        e.preventDefault(); e.stopImmediatePropagation();
         if(window.Tawk_API && typeof window.Tawk_API.maximize === 'function'){ window.Tawk_API.maximize(); }
         else { window.open('https://tawk.to/chat/6b214be94a8bfb43cb35ca7a/1k9t112me','_blank'); }
-      });
+      }, true);
+      var panel=document.getElementById('chatPanel'); if(panel) panel.style.display='none';
     })();
   </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
